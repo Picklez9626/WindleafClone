@@ -61,16 +61,24 @@ Windleaf/
 ├── CLAUDE.md              # This file
 ├── concepts/              # Reference/concept art
 │   └── starter_village.png
-├── assets/
-│   ├── img/               # Generated images (raw)
-│   ├── tilesets/           # Processed tileable textures
-│   ├── sprites/            # Character/object sprites
-│   └── ui/                 # UI elements
-├── scripts/                # GDScript game scripts
-├── scenes/                 # Godot scene files
-├── godogen/                # Godogen repo (tools only)
-│   └── skills/godogen/tools/  # asset_gen.py, rembg_matting.py, etc.
-└── project.godot           # Godot project file (TBD)
+├── assets/img/
+│   ├── tiles/             # Base terrain tiles (grass, dirt, stone, water, swamp) — 256px, seamlessly tileable
+│   ├── transitions/       # Terrain blend tiles (8 per pair: 4 edges + 4 corners)
+│   │   ├── grass_stone/   # Grass↔stone blends
+│   │   ├── grass_dirt/    # Grass↔dirt blends
+│   │   ├── dirt_stone/    # Dirt↔stone blends
+│   │   └── reference/     # Old reference samples (T1, T2, T3)
+│   ├── buildings/         # Buildings + raw/ subfolder for originals with backgrounds
+│   ├── decorations/       # Fences, bushes, statues, etc + raw/
+│   ├── trees/             # Trees + raw/
+│   ├── sprites/           # Character/object sprites
+│   ├── approved_samples/  # 3x3 reference grids for tile quality checks
+│   └── ui/                # UI elements
+├── scripts/               # GDScript game scripts + Python tools
+├── scenes/                # Godot scene files
+├── godogen/               # Godogen repo (tools only)
+│   └── skills/godogen/tools/
+└── project.godot
 ```
 
 ## Asset Generation Commands
@@ -88,17 +96,47 @@ python godogen/skills/godogen/tools/rembg_matting.py assets/img/input.png -o ass
 python godogen/skills/godogen/tools/spritesheet_slice.py clean-bg assets/img/raw.png -o assets/img/clean.png
 ```
 
+## Tile Transition System
+- **Size:** All tiles are 256×256px (matching TILE_PX in build_village.gd)
+- **Generator:** `scripts/gen_transitions.py` — blends source textures with gradient masks
+  - Edges (4): linear gradient on one axis (N, S, E, W)
+  - Corners (4): multiply gradients for 2-side blending (NE, NW, SE, SW)
+  - Corner formula: `a * b` (stone in one quadrant, blends on 2 sides)
+  - Smoothstep applied to all gradients for natural curves
+  - Source tiles are made seamlessly tileable via offset-and-blend before generating transitions
+- **Terrain pairs:** grass↔stone, grass↔dirt, dirt↔stone (8 tiles each = 24 total)
+- **Tileset IDs in build_village.gd:**
+  - 0=grass, 1=dirt, 2=stone, 3=water
+  - 4-11=grass_stone transitions, 12-19=grass_dirt, 20-27=dirt_stone
+  - Within each set: +0=N, +1=S, +2=E, +3=W, +4=NE, +5=NW, +6=SE, +7=SW
+
+## Build Pipeline
+```bash
+# Generate/regenerate all transition tiles (from source tiles)
+python scripts/gen_transitions.py
+
+# Reimport new assets into Godot (required after adding new image files)
+C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windleaf" --headless --import
+
+# Rebuild the village scene (bakes tilemap + objects into scenes/main.tscn)
+C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windleaf" --headless --script res://scripts/build_village.gd
+```
+
 ## Current Phase: World & Asset Generation
 1. ✅ Art direction locked (concept image)
-2. ⬜ Generate ground tilesets (grass, dirt, stone, water)
-3. ⬜ Generate environment objects (trees, rocks, bushes, buildings)
-4. ⬜ Set up Godot project with isometric tilemap
-5. ⬜ Build starter village based on concept
-6. ⬜ Placeholder player movement (WASD)
-7. ⬜ Placeholder combat & mob spawning
+2. ✅ Generate ground tilesets (grass, dirt, stone, water, swamp)
+3. ✅ Generate environment objects (trees, rocks, bushes, buildings)
+4. ✅ Set up Godot project with tilemap
+5. ✅ Tile transition system (edges + corners for 3 terrain pairs)
+6. 🔲 Refine transitions and road layouts
+7. 🔲 Build starter village based on concept
+8. 🔲 Placeholder player movement (WASD)
+9. 🔲 Placeholder combat & mob spawning
 
 ## Important Notes
 - Windows 10 development environment
 - Godogen's full pipeline is Linux-only; we use its Python tools standalone
 - No animated sprites yet — use static placeholders
 - Focus on world/environment first, gameplay systems second
+- After adding new image files, must run Godot `--import` before `--script` (generates .import files)
+- RID leak warnings from headless Godot builds are normal — ignore them
