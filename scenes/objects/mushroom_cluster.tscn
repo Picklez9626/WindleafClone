@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3 uid="uid://mc0wktogwejs"]
 
 [ext_resource type="Texture2D" uid="uid://cjgqr7gkdtmaf" path="res://assets/img/decorations/mushroom_cluster_nobg.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
@@ -19,7 +19,8 @@ offset = Vector2(0, -150)
 script = ExtResource("2_cutout")
 
 [node name="Collision" type="StaticBody2D" parent="."]
-scale = Vector2(2.0, 2.0)
+scale = Vector2(2, 2)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
-polygon = PackedVector2Array(-40, -20, 40, -20, 40, 20, -40, 20)
+position = Vector2(-61, -29)
+polygon = PackedVector2Array(-46, -12, -1, -39, 64, -70, 168, -16, 149, 10, 121, 26, 68, 56, -29, 12)
