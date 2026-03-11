@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://brei2wr365tj8"]
+
+[ext_resource type="Texture2D" uid="uid://blos021vxeqvp" path="res://assets/img/decorations/farm_field_tilled_nobg.png" id="1_tex"]
+[ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
+[ext_resource type="Shader" uid="uid://cns34tm1smfn8" path="res://shaders/tree_cutout.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cut"]
+shader = ExtResource("3_shader")
+shader_parameter/player_pos = Vector2(0, 0)
+shader_parameter/cutout_radius = 120.0
+shader_parameter/edge_softness = 30.0
+shader_parameter/player_behind = false
+
+[node name="FarmFieldTilled" type="Sprite2D"]
+material = SubResource("ShaderMaterial_cut")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_tex")
+offset = Vector2(0, -100)
+script = ExtResource("2_cutout")

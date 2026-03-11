@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" uid="uid://dr5cgknoerbvw" path="res://assets/img/trees/ancient_tree_nobg.png" id="1_tex"]
+[ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
+[ext_resource type="Shader" uid="uid://cns34tm1smfn8" path="res://shaders/tree_cutout.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cut"]
+shader = ExtResource("3_shader")
+shader_parameter/player_pos = Vector2(0, 0)
+shader_parameter/cutout_radius = 80.0
+shader_parameter/edge_softness = 20.0
+shader_parameter/player_behind = false
+
+[node name="AncientTree" type="Sprite2D"]
+scale = Vector2(3, 3)
+texture = ExtResource("1_tex")
+offset = Vector2(0, -320)
+material = SubResource("ShaderMaterial_cut")
+script = ExtResource("2_cutout")
+
+[node name="OcclusionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+scale = Vector2(0.333333, 0.333333)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="OcclusionArea"]
+polygon = PackedVector2Array(-400, -200, -300, -350, 0, -400, 300, -350, 400, -200, 400, 200, 0, 300, -400, 200)
+debug_color = Color(0.2, 0.4, 1, 0.42)
+
+[node name="Collision" type="StaticBody2D" parent="."]
+scale = Vector2(0.333333, 0.333333)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
+position = Vector2(31, -522.001)
+rotation = -0.0312176
+polygon = PackedVector2Array(-415.14, 62.0728, -277.365, -24.6693, -426.637, -50.341, -323.001, -101.131, -260.002, -164.195, 44, -143, 290.387, -103.987, 343.612, -78.3132, 283.704, -50.1693, 323.779, -19.9037, 381.534, 52.9346, 245.944, 69.7106, 201.467, 116.345, 319.787, 236.097, 186.476, 211.924, 48.7917, 135.589, -17.9572, 126.501, -200.99, 284.866, -238.816, 246.666, -158.014, 126.13, -236.258, 68.6594, -324.434, 72.9092, -411.642, 78.1899)

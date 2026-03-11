@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://ib0w5qevhku0"]
+
+[ext_resource type="Texture2D" uid="uid://c6hbp5dpnhyu1" path="res://assets/img/trees/tree_small_01_nobg.png" id="1_tex"]
+[ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
+[ext_resource type="Shader" uid="uid://cns34tm1smfn8" path="res://shaders/tree_cutout.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cut"]
+shader = ExtResource("3_shader")
+shader_parameter/player_pos = Vector2(0, 0)
+shader_parameter/cutout_radius = 120.0
+shader_parameter/edge_softness = 30.0
+shader_parameter/player_behind = false
+
+[node name="TreeSmall01" type="Sprite2D"]
+material = SubResource("ShaderMaterial_cut")
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_tex")
+offset = Vector2(0, -250)
+script = ExtResource("2_cutout")
+
+[node name="Collision" type="StaticBody2D" parent="."]
+scale = Vector2(2.5, 2.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
+polygon = PackedVector2Array(-60, -40, 60, -40, 60, 30, -60, 30)

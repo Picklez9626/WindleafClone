@@ -61,24 +61,104 @@ Windleaf/
 ├── CLAUDE.md              # This file
 ├── concepts/              # Reference/concept art
 │   └── starter_village.png
-├── assets/img/
-│   ├── tiles/             # Base terrain tiles (grass, dirt, stone, water, swamp) — 256px, seamlessly tileable
-│   ├── transitions/       # Terrain blend tiles (8 per pair: 4 edges + 4 corners)
-│   │   ├── grass_stone/   # Grass↔stone blends
-│   │   ├── grass_dirt/    # Grass↔dirt blends
-│   │   ├── dirt_stone/    # Dirt↔stone blends
-│   │   └── reference/     # Old reference samples (T1, T2, T3)
-│   ├── buildings/         # Buildings + raw/ subfolder for originals with backgrounds
-│   ├── decorations/       # Fences, bushes, statues, etc + raw/
-│   ├── trees/             # Trees + raw/
-│   ├── sprites/           # Character/object sprites
-│   ├── approved_samples/  # 3x3 reference grids for tile quality checks
-│   └── ui/                # UI elements
+├── assets/
+│   ├── PROMPTS.md         # All image generation prompts (style rules, approved assets)
+│   └── img/
+│       ├── tiles/             # Base terrain tiles (grass, dirt, stone, water, swamp) — 256px, seamlessly tileable
+│       ├── transitions/       # Terrain blend tiles (18 types per pair — see Tile Transition System)
+│       │   ├── grass_stone/   # Grass↔stone blends
+│       │   ├── grass_dirt/    # Grass↔dirt blends
+│       │   ├── dirt_stone/    # Dirt↔stone blends
+│       │   └── reference/     # Old reference samples (T1, T2, T3)
+│       ├── buildings/         # Buildings (bg-removed _nobg.png) + raw/ for originals
+│       ├── decorations/       # Props, fences, furniture (bg-removed) + raw/ for originals
+│       ├── trees/             # Trees (bg-removed) + raw/ for originals
+│       ├── unassigned-raw/     # Inbox for newly generated assets (process & move out)
+│       ├── sprites/           # Character/object sprites
+│       ├── approved_samples/  # 3x3 reference grids for tile quality checks
+│       └── ui/                # UI elements
+├── prompts/               # Prompts for external AI tools (village layout, etc.)
 ├── scripts/               # GDScript game scripts + Python tools
-├── scenes/                # Godot scene files
+├── scenes/
+│   ├── main.tscn          # Main game scene
+│   ├── player.tscn        # Player character scene
+│   ├── hotbar.tscn        # UI hotbar
+│   ├── guardian_statue.tscn  # (old, replaced by objects/ version)
+│   └── objects/           # Reusable object scenes with cutout shader + collision
+│       ├── ancient_tree.tscn
+│       ├── tree_large_02.tscn   # Template for all road-side trees
+│       ├── tree_large_01.tscn
+│       ├── tree_small_01.tscn
+│       ├── inn_building.tscn
+│       ├── shop_building_01-03.tscn
+│       ├── blacksmith.tscn
+│       ├── guardian_statue.tscn
+│       ├── stone_well.tscn
+│       ├── street_lantern.tscn
+│       ├── merchant_cart.tscn
+│       ├── signpost.tscn
+│       ├── training_dummy.tscn
+│       ├── wooden_bench.tscn
+│       ├── rock_cluster.tscn
+│       ├── fence_*.tscn
+│       ├── bush_01.tscn
+│       └── clutter_clump.tscn
+├── shaders/
+│   ├── tree_cutout.gdshader   # Transparency circle shader for occlusion
+│   └── silhouette.gdshader    # Player silhouette (currently unused, cutout preferred)
 ├── godogen/               # Godogen repo (tools only)
 │   └── skills/godogen/tools/
 └── project.godot
+```
+
+## Object Scene System (scenes/objects/)
+
+Every placeable object has a reusable `.tscn` scene with:
+1. **Sprite2D** with `tree_cutout.gd` script + `tree_cutout.gdshader` material
+2. **OcclusionArea** (Area2D, blue debug color) — defines where player triggers transparency
+3. **Collision** (StaticBody2D, red debug color) — blocks player movement
+
+**Cutout transparency system:**
+- When player walks behind an object, a circular transparent hole appears around the player
+- Shader: `shaders/tree_cutout.gdshader` — uses `cutout_radius` (default 120px) and `edge_softness` (30px)
+- Script: `scripts/tree_cutout.gd` — detects player via OcclusionArea, passes position to shader
+- Each instance gets its own material copy (duplicated in `_ready()`)
+- Player must be in group `"player"` and on collision layer 1
+
+**To place objects:** Drag `.tscn` from `scenes/objects/` into the scene. Right-click → "Editable Children" to adjust collision/occlusion polygons visually.
+
+**Color scheme in editor:**
+- **Red** = physical collision (blocks movement)
+- **Blue** = occlusion area (triggers transparency cutout)
+- Debug colors only show in editor (or if Debug → Visible Collision Shapes is checked)
+
+## Asset File Organization Rules
+
+Every non-tile image asset (buildings, decorations, trees) follows the same two-folder pattern:
+
+```
+category/
+├── raw/                   # Original generated images WITH #C87533 background
+│   └── asset_name.png     # e.g. inn_building.png, stone_well.png
+└── asset_name_nobg.png    # Background-removed version (used by Godot)
+```
+
+**Rules:**
+1. **Raw originals** go in `category/raw/asset_name.png` — clean lowercase_snake_case, no timestamps or IDs
+2. **Background removal** produces `category/asset_name_nobg.png` — same name with `_nobg` suffix
+3. **Godot uses the `_nobg.png` files only** — raw/ is for reference and re-processing
+4. **Category folders:** `buildings/` (structures you enter/interact with), `trees/` (all tree types), `decorations/` (everything else — props, furniture, fences, landmarks, clutter)
+5. **Tiles** are flat textures with no background — they go directly in `tiles/` with no raw/ subfolder
+6. **New assets land in `unassigned-raw/`** — this is the inbox. Process them by: renaming (clean snake_case, no timestamps), moving to the correct `category/raw/`, running bg removal, placing `_nobg.png` in the parent. The inbox should be empty after processing.
+
+**Background removal command:**
+```bash
+python godogen/skills/godogen/tools/rembg_matting.py category/raw/asset_name.png -o category/asset_name_nobg.png
+```
+
+**After adding any new image files**, run Godot import:
+```bash
+C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windleaf" --headless --import
 ```
 
 ## Asset Generation Commands
@@ -99,16 +179,36 @@ python godogen/skills/godogen/tools/spritesheet_slice.py clean-bg assets/img/raw
 ## Tile Transition System
 - **Size:** All tiles are 256×256px (matching TILE_PX in build_village.gd)
 - **Generator:** `scripts/gen_transitions.py` — blends source textures with gradient masks
-  - Edges (4): linear gradient on one axis (N, S, E, W)
-  - Corners (4): multiply gradients for 2-side blending (NE, NW, SE, SW)
-  - Corner formula: `a * b` (stone in one quadrant, blends on 2 sides)
-  - Smoothstep applied to all gradients for natural curves
-  - Source tiles are made seamlessly tileable via offset-and-blend before generating transitions
-- **Terrain pairs:** grass↔stone, grass↔dirt, dirt↔stone (8 tiles each = 24 total)
-- **Tileset IDs in build_village.gd:**
+- **Terrain pairs:** grass↔stone, grass↔dirt, dirt↔stone (18 tiles each = 54 total)
+- **Tile types (18 per pair):**
+  - **Edges (4):** N, S, E, W — linear gradient on one axis
+  - **Corners (4):** NE, NW, SE, SW — multiply gradients for 2-side blending
+  - **Corridors (2):** ew_corridor (horizontal road), ns_corridor (vertical road) — blend on both sides
+  - **End caps (4):** end_north/south/east/west — road tapers to nothing on 3 sides
+  - **Road caps (4):** cap_north/south/east/west — full-width road on one edge, narrows + blends corners on opposite edge (for road endings that connect seamlessly to adjacent road tiles)
+  - **Cap2 / Corner caps (4):** cap2_north/south/east/west — full-width stone everywhere, grass only rounds off corners on one edge (no corridor narrowing)
+  - **Elbows (4):** elbow_nw/ne/sw/se — stone on 2 adjacent sides, grass rounds off the opposite corner (for wide road turns)
+  - **Corridor turns (4):** turn_ne/nw/se/sw — L-shaped corridor bend, edges match adjacent corridors
+  - **T-intersections (4):** tee_north/south/east/west — 3-way corridor junction (named by open direction)
+  - **Crossroads (1):** cross — 4-way corridor junction
+- **Tileset IDs:**
   - 0=grass, 1=dirt, 2=stone, 3=water
-  - 4-11=grass_stone transitions, 12-19=grass_dirt, 20-27=dirt_stone
-  - Within each set: +0=N, +1=S, +2=E, +3=W, +4=NE, +5=NW, +6=SE, +7=SW
+  - 4-11=grass_stone edges+corners, 12-19=grass_dirt, 20-27=dirt_stone
+  - 28-33=corridors (28-29 grass_stone, 30-31 grass_dirt, 32-33 dirt_stone)
+  - 34-45=end caps (34-37 grass_stone, 38-41 grass_dirt, 42-45 dirt_stone)
+  - 46-57=road caps (46-49 grass_stone, 50-53 grass_dirt, 54-57 dirt_stone)
+  - 58-69=cap2 / corner-only caps (58-61 grass_stone, 62-65 grass_dirt, 66-69 dirt_stone)
+  - 70-81=elbows (70-73 grass_stone, 74-77 grass_dirt, 78-81 dirt_stone)
+  - 82-93=corridor turns (82-85 grass_stone, 86-89 grass_dirt, 90-93 dirt_stone)
+  - 94-105=T-intersections (94-97 grass_stone, 98-101 grass_dirt, 102-105 dirt_stone)
+  - 106-108=crossroads (106 grass_stone, 107 grass_dirt, 108 dirt_stone)
+
+**Adding new tiles to the tileset:**
+```bash
+# Use scripts/add_tiles.gd to add tiles properly (embeds ImageTexture like existing tiles)
+C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windleaf" --headless --script res://scripts/add_tiles.gd
+```
+**IMPORTANT:** Do NOT add tiles to main.tscn via ExtResource — they show as gray boxes. Use the add_tiles.gd script which embeds ImageTexture sub_resources matching the existing tile format.
 
 ## Build Pipeline
 ```bash
@@ -118,8 +218,11 @@ python scripts/gen_transitions.py
 # Reimport new assets into Godot (required after adding new image files)
 C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windleaf" --headless --import
 
-# Rebuild the village scene (bakes tilemap + objects into scenes/main.tscn)
-C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windleaf" --headless --script res://scripts/build_village.gd
+# Add new tiles to tileset (after generating new transition types)
+C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windleaf" --headless --script res://scripts/add_tiles.gd
+
+# Rebuild the village scene (DISABLED — scene is manually edited now)
+# C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windleaf" --headless --script res://scripts/build_village.gd
 ```
 
 ## Current Phase: World & Asset Generation
@@ -127,11 +230,13 @@ C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windlea
 2. ✅ Generate ground tilesets (grass, dirt, stone, water, swamp)
 3. ✅ Generate environment objects (trees, rocks, bushes, buildings)
 4. ✅ Set up Godot project with tilemap
-5. ✅ Tile transition system (edges + corners for 3 terrain pairs)
-6. 🔲 Refine transitions and road layouts
-7. 🔲 Build starter village based on concept
-8. 🔲 Placeholder player movement (WASD)
-9. 🔲 Placeholder combat & mob spawning
+5. ✅ Tile transition system (edges + corners + corridors + caps for 3 terrain pairs)
+6. ✅ Object occlusion/cutout transparency system
+7. ✅ Reusable object scenes with collision + occlusion (scenes/objects/)
+8. ✅ Placeholder player movement (WASD)
+9. 🔲 Refine transitions and road layouts (user is actively painting roads)
+10. 🔲 Build starter village based on concept
+11. 🔲 Placeholder combat & mob spawning
 
 ## Important Notes
 - Windows 10 development environment
@@ -140,3 +245,23 @@ C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windlea
 - Focus on world/environment first, gameplay systems second
 - After adding new image files, must run Godot `--import` before `--script` (generates .import files)
 - RID leak warnings from headless Godot builds are normal — ignore them
+- `build_village.gd` is DISABLED (line 17 quits early) — scene is manually edited in Godot editor
+- The `python` command works on this system (not `python3`)
+
+## Last Session Summary (2026-03-11)
+
+### What was done:
+1. **Tree cutout/transparency system** — Created `tree_cutout.gd` + `tree_cutout.gdshader` that makes objects transparent (circular hole) when player walks behind them. Replaced the old silhouette-only approach.
+2. **Reusable object scenes** — Created 22 `.tscn` files in `scenes/objects/` for all buildings, decorations, and trees. Each has the cutout shader, OcclusionArea (blue), and Collision (red) built in with editable polygons.
+3. **Ancient tree collision** — User shaped a custom `CollisionPolygon2D` around the roots. Saved in `scenes/objects/ancient_tree.tscn`.
+4. **Normal tree template** — User adjusted occlusion + collision on `tree_large_02.tscn`. All 80 road-side trees in main.tscn now instance this scene.
+5. **Tree repositioning** — E/W road trees pushed to X=±2800 start. N/S road trees fixed to X=±300 (near road), Y=±2800 start. Spacing between trees = 280px.
+6. **New transition tile types** — Added corridors (2-sided blend), end caps (3-sided taper), and road caps (full-width to corridor blend) to `gen_transitions.py`. 54 total tiles across 3 terrain pairs.
+7. **Tiles added to tileset** — Used `scripts/add_tiles.gd` to embed new tiles properly into main.tscn's TileSet (IDs 28-57).
+
+### Known issues / in-progress:
+- User was about to start painting roads using the new cap/corridor transition tiles
+- The old `scenes/guardian_statue.tscn` (root level) is outdated — the new one is in `scenes/objects/guardian_statue.tscn`
+- The GuardianStatue in main.tscn is still an inline node, not yet replaced with the `scenes/objects/` instance
+- OcclusionArea on the AncientTree in main.tscn may need its CollisionShape2D child re-added (it was accidentally deleted during editing)
+- Silhouette system in player.gd (`enter_occlusion`/`exit_occlusion`) is still present but no longer called by tree_cutout.gd — can be removed or kept as fallback

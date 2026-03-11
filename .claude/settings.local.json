@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path \"C:/Work/New/Hobby/Windleaf\" --headless --quit 2>&1)",
+      "Bash(C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path \"C:/Work/New/Hobby/Windleaf\" --headless --script res://scripts/build_village.gd 2>&1)",
+      "Bash(cd \"C:/Work/New/Hobby/Windleaf/assets/img/transitions\" && mkdir -p grass_stone grass_dirt dirt_stone reference && mv T_grass_stone_*.png grass_stone/ && mv T_grass_dirt_*.png grass_dirt/ && mv T_dirt_stone_*.png dirt_stone/ && mv T1_*.png T2_*.png T3_*.png reference/ && echo \"Done\" && ls -R)",
+      "Bash(cd \"C:/Work/New/Hobby/Windleaf/assets/img/transitions\" && rm *.import && echo \"Cleaned old .import files\")",
+      "Bash(\"C:/Godot/Godot_v4.4.1-stable_win64_console.exe\" --path \"C:/Work/New/Hobby/Windleaf\" --headless --import 2>&1 | tail -3)",
+      "Bash(\"C:/Godot/Godot_v4.4.1-stable_win64_console.exe\" --path \"C:/Work/New/Hobby/Windleaf\" --headless --script res://scripts/build_village.gd 2>&1 | grep -v \"RID\\\\|leaked\\\\|ObjectDB\\\\|resources still\\\\|at:\")",
+      "Bash(cd \"C:/Work/New/Hobby/Windleaf\" && python scripts/gen_transitions.py)",
+      "Bash(cd \"C:/Work/New/Hobby/Windleaf\" && cp \"assets/img/unassigned-raw/stone_well_1773233836858.png\" \"assets/img/decorations/raw/stone_well.png\" && cp \"assets/img/unassigned-raw/street_lantern_1773233848250.png\" \"assets/img/decorations/raw/street_lantern.png\" && cp \"assets/img/unassigned-raw/wooden_bench_1773233865318.png\" \"assets/img/decorations/raw/wooden_bench.png\" && cp \"assets/img/unassigned-raw/merchant_cart_1773233892895.png\" \"assets/img/decorations/raw/merchant_cart.png\" && cp \"assets/img/unassigned-raw/signpost_1773233906954.png\" \"assets/img/decorations/raw/signpost.png\" && cp \"assets/img/unassigned-raw/clutter_clump_1773233924131.png\" \"assets/img/decorations/raw/clutter_clump.png\" && echo \"Done copying\")",
+      "Bash(cd \"C:/Work/New/Hobby/Windleaf\" && python godogen/skills/godogen/tools/rembg_matting.py --help 2>&1 | head -20)",
+      "Bash(cd \"C:/Work/New/Hobby/Windleaf\" && python godogen/skills/godogen/tools/rembg_matting.py assets/img/decorations/raw/stone_well.png -o assets/img/decorations/stone_well_nobg.png 2>&1)",
+      "Bash(cd \"C:/Work/New/Hobby/Windleaf\" && python godogen/skills/godogen/tools/rembg_matting.py assets/img/decorations/raw/street_lantern.png -o assets/img/decorations/street_lantern_nobg.png 2>&1)",
+      "Bash(cd \"C:/Work/New/Hobby/Windleaf\" && python godogen/skills/godogen/tools/rembg_matting.py assets/img/decorations/raw/wooden_bench.png -o assets/img/decorations/wooden_bench_nobg.png 2>&1)",
+      "Bash(cd \"C:/Work/New/Hobby/Windleaf\" && python godogen/skills/godogen/tools/rembg_matting.py assets/img/decorations/raw/merchant_cart.png -o assets/img/decorations/merchant_cart_nobg.png 2>&1)"
+    ]
+  }
+}

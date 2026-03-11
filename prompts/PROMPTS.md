@@ -127,4 +127,81 @@ ONE single fence section that we can repeat going up/down the screen (away from 
 
 ---
 
+## Modular Fence Pieces
+
+**IMPORTANT RULES FOR FENCES:**
+- REFERENCE: Look at the APPROVED fences `fence_section_horizontal_nobg.png` and `fence_section_vertical_nobg.png` in `assets/img/decorations/`. Match their EXACT viewing angle, style, and proportions. These are the gold standard.
+- The viewing angle is TOP-DOWN ISOMETRIC (~35 degrees from above) — you can see the TOPS of the fence posts. The planks go diagonally on the canvas because of the perspective. This is NOT a front/side view — do NOT draw the fence as if you are standing in front of it at eye level.
+- Each image contains ONE single fence piece — NOT a full fence, NOT a scene
+- The fence piece must be CENTERED in the image with plenty of empty background around it
+- The fence must NOT touch any edge of the image — leave at least 20% margin on all sides
+- NO grass, NO ground, NO dirt — just the fence piece floating on the background color
+- Background: solid #C87533 orange-brown (for background removal)
+
+### 21. fence_diagonal_topleft_bottomright.png ✅ APPROVED
+Diagonal fence section going from top-left to bottom-right, isometric top-down angle (~35 degrees). Three posts with two crossbeam planks. Rustic weathered brown wood, hand-drawn storybook fantasy style with thick outlines. On solid #C87533 background.
+
+### 22a. fence_post_horizontal.png ✅ APPROVED
+Look at the approved `fence_section_horizontal_nobg.png` and draw a fence segment in the SAME style and angle. A single wooden fence segment: one upright post on the left with two horizontal crossbeam planks extending to the right. Seen from above at ~35 degrees (you can see the flat top of the post). The planks run diagonally on the canvas from upper-left to lower-right due to the isometric perspective — NOT straight horizontal. Rustic weathered brown wood, hand-drawn storybook fantasy style with thick outlines, soft shading. The right end of the planks should be a clean cut where another post would connect. Centered on a solid #C87533 orange-brown background.
+
+### 22b. fence_post_vertical.png ✅ APPROVED
+Look at the approved `fence_section_vertical_nobg.png` and draw a fence segment in the SAME style and angle. A single wooden fence segment: one upright post at the front with two crossbeam planks extending away from the camera (into the background). Seen from above at ~35 degrees (you can see the flat top of the post). The planks run diagonally on the canvas from lower-left to upper-right due to the isometric perspective — NOT straight vertical. Rustic weathered brown wood, hand-drawn storybook fantasy style with thick outlines, soft shading. The far end of the planks should be a clean cut where another post would connect. Centered on a solid #C87533 orange-brown background.
+
+### 22c. fence_corner.png ✅ APPROVED
+A single wooden fence corner piece combining both fence directions into an "L" seen from above at ~35 degrees. One upright corner post with planks extending in two directions: one set going upper-left to lower-right (like fence_section_horizontal), and one set going lower-left to upper-right (like fence_section_vertical). You can see the flat top of the corner post. Rustic weathered brown wood, hand-drawn storybook fantasy style with thick outlines, soft shading. Centered on a solid #C87533 orange-brown background.
+
+---
+
+## Farm / Crop Tiles (seamless, tileable — same rules as ground tiles)
+
+**IMPORTANT RULES FOR FARM TILES:**
+- These are FLAT top-down ground textures, exactly like grass.png, dirt_path.png, and stone_floor.png
+- Must be seamlessly tileable — the pattern repeats perfectly when placed in a grid
+- NO perspective, NO isometric angle — viewed from DIRECTLY ABOVE (same as grass.png)
+- NO grass borders or edges — the ENTIRE tile is the farm texture, edge to edge
+- The tile should look correct when repeated in a 3x3 grid with no visible seams
+
+### 24. farm_field_tilled.png ✅ APPROVED
+A complete square farm plot seen from a top-down isometric angle (~35 degrees from above), same angle as inn_building.png. This is a SELF-CONTAINED object, NOT a tileable texture. The farm plot is a neat rectangular patch of tilled dark brown earth with parallel furrow rows and small green seedling sprouts. The entire farm plot must be FULLY VISIBLE — all four edges/corners of the plot must be within the image, nothing cut off. The plot should have a clear defined border where the tilled earth ends (slight raised dirt edge around the perimeter). NO grass around it — just the farm plot floating on the background. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown tones, soft shading. Centered on a solid #C87533 orange-brown background with generous empty space around it.
+
+### 25. farm_field_grown.png ✅ APPROVED    
+A complete square farm plot seen from a top-down isometric angle (~35 degrees from above), same angle as inn_building.png. This is a SELF-CONTAINED object, NOT a tileable texture. The farm plot is a neat rectangular patch of mature golden wheat/grain crops in parallel rows, dense and ready for harvest. The entire farm plot must be FULLY VISIBLE — all four edges/corners of the plot must be within the image, nothing cut off. The plot should have a clear defined border where the crops end. NO grass around it — just the farm plot floating on the background. Hand-drawn storybook fantasy style with thick outlines, warm golden-yellow and green tones, soft shading. Centered on a solid #C87533 orange-brown background with generous empty space around it.
+
+---
+
 ## DONE generating? Tell me and I'll process them!
+
+## Magical Elven Realm Decorations
+These are for populating a mystical, enchanted elven forest village. They must maintain the same ~35 degree top-down isometric view, storybook hand-drawn style, thick outlines, and solid #C87533 background as the rest of the assets.
+
+### 26. enchanted_willow.png
+Large mystical willow tree seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. Sweeping, drooping branches with glowing teal/blue leaves. Visible gnarled trunk with soft magical luminescence. Beautiful, serene elven aesthetic. Centered on a solid #C87533 orange-brown background.
+
+### 27. rune_stone.png
+Ancient standing stone with glowing magical runes carved into it, seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. Weathered grey stone, glowing bright purple/blue runes, small patches of moss at the base. Centered on a solid #C87533 orange-brown background.
+
+### 28. crystal_cluster.png
+Cluster of large, glowing, jagged magical crystals jutting out of the ground. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. Translucent cyan and magenta colors with bright magical inner glows. Centered on a solid #C87533 orange-brown background.
+
+### 29. magical_flower_patch.png
+Small patch of exotic, oversized glowing woodland flowers. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. Vibrant luminescent pinks, blues, and bright greens, lighting up the ground around them. Centered on a solid #C87533 orange-brown background.
+
+### 30. moon_well.png
+A mystical circular elven moon well/fountain. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. Elegant carved white stone basin filled with glowing, shimmering silvery-blue liquid. Small glowing motes floating above it. Centered on a solid #C87533 orange-brown background.
+
+
+### 31. elven_lantern_post.png
+Tall, elegant elven street lantern made of pale, twisting wood and silver metal. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. The lantern head is shaped like a delicate glowing blue flower or crystal emitting soft magical light. Centered on a solid #C87533 orange-brown background.
+
+### 32. glowing_lily_pad.png
+A huge, oversized magical lily pad meant to float on the water tiles. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. Vibrant lush green with a massive, softly glowing pink/purple lotus-like flower resting on it. Centered on a solid #C87533 orange-brown background.
+
+### 33. wisp_cluster.png
+A small group of 3-4 glowing magical woodland wisps/spirits hovering over a tiny patch of moss. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. The wisps look like bright, stylized teardrops of pure cyan and yellow light with soft trails. Centered on a solid #C87533 orange-brown background.
+
+### 34. ancient_runebox.png
+A small, heavily ornate wooden and silver lockbox sitting on the ground. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. Elaborate magical elven carvings, glowing blue seams where magic leaks out, overgrown with a single glowing vine. Centered on a solid #C87533 orange-brown background.
+
+### 35. magical_bridge_segment.png
+A very short, single modular segment of an elven footbridge (just a few planks wide). Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. Made of pale enchanted wood with glowing silver borders, curved elegantly. The side railings features small floating crystals instead of wooden posts. The ends should be completely flat/clean so another piece can connect. Centered on a solid #C87533 orange-brown background.
+

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" uid="uid://bi11w8snhmedk" path="res://assets/img/decorations/guardian_statue_nobg.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_col"]
+size = Vector2(112.857, 115.714)
+
+[node name="GuardianStatue" type="Sprite2D"]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_tex")
+offset = Vector2(0, -320)
+
+[node name="Collision" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-0.000350952, -228.571)
+shape = SubResource("RectangleShape2D_col")

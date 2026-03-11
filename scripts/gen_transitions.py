@@ -14,7 +14,15 @@ PAIRS = [
     ("dirt_path.png", "stone_floor.png", "dirt_stone"),
 ]
 
-DIRECTIONS = ["east", "west", "north", "south", "se_corner", "sw_corner", "ne_corner", "nw_corner"]
+DIRECTIONS = ["east", "west", "north", "south", "se_corner", "sw_corner", "ne_corner", "nw_corner",
+              "ew_corridor", "ns_corridor",
+              "end_north", "end_south", "end_east", "end_west",
+              "cap_north", "cap_south", "cap_east", "cap_west",
+              "cap2_north", "cap2_south", "cap2_east", "cap2_west",
+              "elbow_nw", "elbow_ne", "elbow_sw", "elbow_se",
+              "turn_ne", "turn_nw", "turn_se", "turn_sw",
+              "tee_north", "tee_south", "tee_east", "tee_west",
+              "cross"]
 
 
 def load_tile(path):
@@ -77,6 +85,114 @@ def make_gradient(direction):
         arr = xg * (1.0 - yg)             # stone top-right, blend left+bottom
     elif direction == "nw_corner":
         arr = (1.0 - xg) * (1.0 - yg)    # stone top-left, blend right+bottom
+    # Corridors: overlay in center strip, base on two opposite edges (for roads)
+    elif direction == "ew_corridor":
+        # Stone center, grass on left+right (east-west road: blends on N+S sides)
+        # min distance from either horizontal edge → 0 at edges, 0.5 at center
+        dist = np.minimum(yg, 1.0 - yg) * 2.0
+        arr = np.clip(dist, 0, 1)
+    elif direction == "ns_corridor":
+        # Stone center, grass on top+bottom (north-south road: blends on E+W sides)
+        # min distance from either vertical edge → 0 at edges, 0.5 at center
+        dist = np.minimum(xg, 1.0 - xg) * 2.0
+        arr = np.clip(dist, 0, 1)
+    # End caps: road ends, blending on 3 sides
+    elif direction == "end_north":
+        # Vertical road ending at top: stone at bottom-center, grass at top + sides
+        corridor = np.clip(np.minimum(xg, 1.0 - xg) * 2.0, 0, 1)
+        fade = np.clip(yg * 2.0, 0, 1)  # 0 at top, 1 at bottom half
+        arr = corridor * fade
+    elif direction == "end_south":
+        # Vertical road ending at bottom: stone at top-center, grass at bottom + sides
+        corridor = np.clip(np.minimum(xg, 1.0 - xg) * 2.0, 0, 1)
+        fade = np.clip((1.0 - yg) * 2.0, 0, 1)  # 1 at top half, 0 at bottom
+        arr = corridor * fade
+    elif direction == "end_east":
+        # Horizontal road ending at right: stone at left-center, grass at right + top/bot
+        corridor = np.clip(np.minimum(yg, 1.0 - yg) * 2.0, 0, 1)
+        fade = np.clip((1.0 - xg) * 2.0, 0, 1)  # 1 at left, 0 at right
+        arr = corridor * fade
+    elif direction == "end_west":
+        # Horizontal road ending at left: stone at right-center, grass at left + top/bot
+        corridor = np.clip(np.minimum(yg, 1.0 - yg) * 2.0, 0, 1)
+        fade = np.clip(xg * 2.0, 0, 1)  # 0 at left, 1 at right
+        arr = corridor * fade
+    # Road caps: full-width stone on one edge, narrows to corridor, blends corners on opposite edge
+    elif direction == "cap_north":
+        # Full stone at bottom, corridor shape at top, top corners blend to grass
+        arr = np.clip(np.minimum(xg, 1.0 - xg) * 2.0 + (yg - 0.5) * 2.0, 0, 1)
+    elif direction == "cap_south":
+        # Full stone at top, corridor shape at bottom, bottom corners blend to grass
+        arr = np.clip(np.minimum(xg, 1.0 - xg) * 2.0 + (0.5 - yg) * 2.0, 0, 1)
+    elif direction == "cap_east":
+        # Full stone at left, corridor shape at right, right corners blend to grass
+        arr = np.clip(np.minimum(yg, 1.0 - yg) * 2.0 + (xg - 0.5) * 2.0, 0, 1)
+    elif direction == "cap_west":
+        # Full stone at right, corridor shape at left, left corners blend to grass
+        arr = np.clip(np.minimum(yg, 1.0 - yg) * 2.0 + (0.5 - xg) * 2.0, 0, 1)
+    # Cap2: full-width stone, corners rounded to match adjacent edge tiles seamlessly
+    # At edges, gradient matches the neighboring edge tile profile exactly
+    elif direction == "cap2_north":
+        # Edge profile at x=0/1 matches south tile (arr=yg). Center = full stone.
+        edge_x = np.abs(xg - 0.5) * 2.0  # 0 at center, 1 at edges
+        arr = 1.0 - (1.0 - yg) * edge_x
+    elif direction == "cap2_south":
+        # Edge profile at x=0/1 matches north tile (arr=1-yg). Center = full stone.
+        edge_x = np.abs(xg - 0.5) * 2.0
+        arr = 1.0 - yg * edge_x
+    elif direction == "cap2_east":
+        # Edge profile at y=0/1 matches west tile (arr=1-xg). Center = full stone.
+        edge_y = np.abs(yg - 0.5) * 2.0
+        arr = 1.0 - xg * edge_y
+    elif direction == "cap2_west":
+        # Edge profile at y=0/1 matches east tile (arr=xg). Center = full stone.
+        edge_y = np.abs(yg - 0.5) * 2.0
+        arr = 1.0 - (1.0 - xg) * edge_y
+    # Elbows: stone on 2 adjacent sides, grass rounds off the opposite corner
+    # These are the inverse of regular corners — grass in ONE corner only
+    # Edge profiles match adjacent edge tiles for seamless tiling
+    elif direction == "elbow_nw":
+        # Grass in NW corner. Stone on south + east. Matches south tile at top, east tile at left.
+        arr = 1.0 - (1.0 - xg) * (1.0 - yg)
+    elif direction == "elbow_ne":
+        # Grass in NE corner. Stone on south + west. Matches south tile at top, west tile at right.
+        arr = 1.0 - xg * (1.0 - yg)
+    elif direction == "elbow_sw":
+        # Grass in SW corner. Stone on north + east. Matches north tile at bottom, east tile at left.
+        arr = 1.0 - (1.0 - xg) * yg
+    elif direction == "elbow_se":
+        # Grass in SE corner. Stone on north + west. Matches north tile at bottom, west tile at right.
+        arr = 1.0 - xg * yg
+    # Corridor turns: L-shaped corridor bends, edges match adjacent corridor tiles
+    elif direction in ("turn_ne", "turn_nw", "turn_se", "turn_sw",
+                       "tee_north", "tee_south", "tee_east", "tee_west",
+                       "cross"):
+        # Base corridor masks (raw linear, smoothstep applied at end)
+        ns = np.clip(np.minimum(xg, 1.0 - xg) * 2.0, 0, 1)  # vertical corridor
+        ew = np.clip(np.minimum(yg, 1.0 - yg) * 2.0, 0, 1)  # horizontal corridor
+        # Directional fades
+        fade_n = np.clip((1.0 - yg) * 2.0, 0, 1)  # 1 at top, 0 at bottom
+        fade_s = np.clip(yg * 2.0, 0, 1)            # 1 at bottom, 0 at top
+        fade_e = np.clip(xg * 2.0, 0, 1)            # 1 at right, 0 at left
+        fade_w = np.clip((1.0 - xg) * 2.0, 0, 1)   # 1 at left, 0 at right
+        if direction == "turn_ne":
+            arr = np.maximum(ns * fade_n, ew * fade_e)
+        elif direction == "turn_nw":
+            arr = np.maximum(ns * fade_n, ew * fade_w)
+        elif direction == "turn_se":
+            arr = np.maximum(ns * fade_s, ew * fade_e)
+        elif direction == "turn_sw":
+            arr = np.maximum(ns * fade_s, ew * fade_w)
+        elif direction == "tee_north":
+            arr = np.maximum(ns * fade_n, ew)
+        elif direction == "tee_south":
+            arr = np.maximum(ns * fade_s, ew)
+        elif direction == "tee_east":
+            arr = np.maximum(ns, ew * fade_e)
+        elif direction == "tee_west":
+            arr = np.maximum(ns, ew * fade_w)
+        elif direction == "cross":
+            arr = np.maximum(ns, ew)
     else:
         arr = np.zeros((SIZE, SIZE), dtype=np.float32)
 
