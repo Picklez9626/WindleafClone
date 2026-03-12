@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://c2xurevwfxlph"]
+[gd_scene load_steps=4 format=3 uid="uid://c2xurevwfxlph"]
 
 [ext_resource type="Texture2D" uid="uid://ddqelico3f0cv" path="res://assets/sprites/npc/StatueGoddes-idle.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://irurmuhgcckd" path="res://scripts/npc_idle.gd" id="2_idle"]
 [ext_resource type="AudioStream" uid="uid://dn32rkqxikduc" path="res://assets/sounds/idle/StatueGoddess.mp3" id="3_sfx"]
-[ext_resource type="Script" uid="uid://d0s6a4pafsxyc" path="res://scripts/loop_with_delay.gd" id="4_loop"]
 
 [node name="NpcStatueGoddess" type="Sprite2D"]
 scale = Vector2(0.25, 0.25)
@@ -25,7 +24,3 @@ stream = ExtResource("3_sfx")
 volume_db = 10.0
 autoplay = true
 max_distance = 800.0
-script = ExtResource("4_loop")
-delay_seconds = 0.0
-start_offset = 0.3
-fade_out_duration = 1.5

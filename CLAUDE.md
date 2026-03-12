@@ -155,11 +155,15 @@ NPC scenes live in `scenes/objects/` alongside other objects. They use a differe
 4. `offset = Vector2(0, -1024)` — positions feet at the node origin
 5. `flip_h = true` — mirror sprite if needed
 6. **Collision** (StaticBody2D) — blocks player movement
-7. Optional **AudioStreamPlayer2D** with `loop_with_delay.gd` for ambient sounds
+7. Optional **AudioStreamPlayer2D** for ambient sounds
+
+**Audio looping — two options:**
+- **Default (new NPCs): Godot native loop** — Enable `Loop` in the mp3's Import settings and hit Reimport. No script needed. Use this for pre-made seamless loops (e.g. from ElevenLabs).
+- **`loop_with_delay.gd`** — For audio that needs delay between plays, start offset, fade-out, or animation sync (resets parent sprite to frame 0 each loop). Attach to the AudioStreamPlayer2D. Keep mp3 loop **disabled** in import settings when using this script.
 
 **Scripts:**
 - `npc_idle.gd` — cycles spritesheet frames at `@export fps` rate. Attach to the Sprite2D root.
-- `loop_with_delay.gd` — plays audio, waits `delay_seconds` after finishing, replays from `start_offset`. Resets parent sprite to frame 0 each loop to keep animation and audio in sync.
+- `loop_with_delay.gd` — plays audio, waits `delay_seconds` after finishing, replays from `start_offset`. Has `fade_out_duration` for smooth endings. Only use when native loop isn't sufficient.
 
 **Spritesheet format:** 8x8 grid, 4096x4096px total, 512x512px per frame, transparent background.
 Stored in `assets/sprites/npc/` (processed) or `assets/sprites/npc/base/` (raw/isometric variants).

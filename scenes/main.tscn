@@ -1,4 +1,4 @@
-[gd_scene load_steps=394 format=4 uid="uid://bseni4emokvoc"]
+[gd_scene load_steps=395 format=4 uid="uid://bseni4emokvoc"]
 
 [ext_resource type="Script" uid="uid://cv5pll6bbkokc" path="res://scripts/main.gd" id="1_tipki"]
 [ext_resource type="PackedScene" uid="uid://brei2wr365tj8" path="res://scenes/objects/farm_field_tilled.tscn" id="2_trceg"]
@@ -42,6 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://ccrnjg3jsnogh" path="res://scenes/objects/npc_apothecary.tscn" id="38_c6pm6"]
 [ext_resource type="PackedScene" uid="uid://blx6dx2d6y0g" path="res://scenes/objects/npc_armor_shop.tscn" id="40_5poiv"]
 [ext_resource type="PackedScene" uid="uid://c2xurevwfxlph" path="res://scenes/objects/npc_statue_goddess.tscn" id="42_chjal"]
+[ext_resource type="PackedScene" path="res://scenes/objects/npc_weapon_shop_2.tscn" id="42_cjqg0"]
 
 [sub_resource type="Image" id="Image_2cjbq"]
 data = {
@@ -2386,6 +2387,7 @@ z_index = 1
 y_sort_enabled = true
 
 [node name="AncientTree" parent="Objects/Decorations/Trees" instance=ExtResource("10_atree")]
+visible = false
 material = SubResource("ShaderMaterial_m5a64")
 position = Vector2(0, 599)
 scale = Vector2(3.5, 3.5)
@@ -8176,7 +8178,7 @@ visible = false
 visible = false
 
 [node name="Player" parent="Objects" instance=ExtResource("5_eb6dy")]
-position = Vector2(0, 611)
+position = Vector2(-2647, -4213)
 
 [node name="NPCS" type="Node2D" parent="Objects"]
 
@@ -8209,6 +8211,11 @@ debug_color = Color(1, 0.2, 0.2, 0.42)
 [node name="NpcStatueGoddess" parent="Objects/NPCS" instance=ExtResource("42_chjal")]
 position = Vector2(-39, 691)
 scale = Vector2(0.2, 0.2)
+
+[node name="NpcWeaponShop2" parent="Objects/NPCS" instance=ExtResource("42_cjqg0")]
+position = Vector2(-2354, -4254)
+scale = Vector2(0.2, 0.2)
+fps = 15.0
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 
