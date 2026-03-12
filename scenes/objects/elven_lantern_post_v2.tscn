@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3 uid="uid://3gxnylfcgn5k"]
 
 [ext_resource type="Texture2D" uid="uid://jtxssehkqf2b" path="res://assets/img/decorations/elven_lantern_post_v2_nobg.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
@@ -19,16 +19,17 @@ offset = Vector2(0, -250)
 script = ExtResource("2_cutout")
 
 [node name="OcclusionArea" type="Area2D" parent="."]
-collision_layer = 0
-collision_mask = 1
 scale = Vector2(2.5, 2.5)
+collision_layer = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="OcclusionArea"]
-polygon = PackedVector2Array(-50, -120, 50, -120, 50, 40, -50, 40)
-debug_color = Color(0.2, 0.4, 1, 0.42)
+visible = false
+position = Vector2(6, -64)
+polygon = PackedVector2Array(-35, -116, -29, -133, -20, -135, -15, -132, -4, -140, 7, -134, 19, -133, 18, -115, 32, -114, 32, -108, 21, -97, 22, -89, 18, -59, 1, -39, 6, 39, -18, 39, -12, -10, -17, -47, -26, -69, -34, -88, -45, -114)
 
 [node name="Collision" type="StaticBody2D" parent="."]
 scale = Vector2(2.5, 2.5)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
-polygon = PackedVector2Array(-20, -10, 20, -10, 20, 10, -20, 10)
+visible = false
+polygon = PackedVector2Array(-18, -8, -11, -25, 12, -24, 20, 10, -20, 10)

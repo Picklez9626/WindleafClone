@@ -35,7 +35,7 @@
 [ext_resource type="PackedScene" path="res://scenes/objects/wooden_barrel.tscn" id="21_2f3dj"]
 [ext_resource type="PackedScene" uid="uid://bom475llhhjhw" path="res://scenes/objects/training_dummy.tscn" id="21_pm3ni"]
 [ext_resource type="PackedScene" uid="uid://v4naghun586t" path="res://scenes/objects/magical_pond_lily.tscn" id="26_5q0nq"]
-[ext_resource type="PackedScene" uid="uid://bxb0dwm8wrdfs" path="res://scenes/objects/ancient_runebox.tscn" id="29_kmb1v"]
+[ext_resource type="PackedScene" uid="uid://3gxnylfcgn5k" path="res://scenes/objects/elven_lantern_post_v2.tscn" id="29_kmb1v"]
 
 [sub_resource type="Image" id="Image_kmb1v"]
 data = {
@@ -2394,7 +2394,8 @@ y_sort_enabled = true
 
 [node name="AncientTree" parent="Objects/Decorations/Trees" instance=ExtResource("10_atree")]
 material = SubResource("ShaderMaterial_m5a64")
-position = Vector2(0, 557)
+position = Vector2(0, 599)
+scale = Vector2(3.5, 3.5)
 
 [node name="OcclusionArea" parent="Objects/Decorations/Trees/AncientTree" index="0"]
 visible = false
@@ -2693,7 +2694,7 @@ polygon = PackedVector2Array(-46, 40, -43, 11, -80, 10, -57, -9, -81, -7, -64, -
 
 [node name="TreeLarge39" parent="Objects/Decorations/Trees" instance=ExtResource("6_a8y0u")]
 material = SubResource("ShaderMaterial_avkep")
-position = Vector2(-4332, -5422)
+position = Vector2(-4336, -5370)
 scale = Vector2(1, 1)
 
 [node name="OcclusionArea" parent="Objects/Decorations/Trees/TreeLarge39" index="0"]
@@ -2707,6 +2708,44 @@ polygon = PackedVector2Array(19, -98, 77, -79, 107, -37, 133, -19, 128, 14, 97, 
 visible = false
 
 [node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge39/Collision" index="0"]
+position = Vector2(18, -82)
+polygon = PackedVector2Array(-46, 40, -43, 11, -80, 10, -57, -9, -81, -7, -64, -22, -53, -32, -40, -39, -5, -43, 11, -37, 43, -17, 46, 1, 29, 10, 41, 35, -8, 25)
+
+[node name="TreeLarge79" parent="Objects/Decorations/Trees" instance=ExtResource("6_a8y0u")]
+material = SubResource("ShaderMaterial_avkep")
+position = Vector2(-4345, -5628)
+scale = Vector2(1, 1)
+
+[node name="OcclusionArea" parent="Objects/Decorations/Trees/TreeLarge79" index="0"]
+visible = false
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge79/OcclusionArea" index="0"]
+position = Vector2(9, -196)
+polygon = PackedVector2Array(19, -98, 77, -79, 107, -37, 133, -19, 128, 14, 97, 24, 138, 55, 120, 82, 104, 93, 14, 75, -32, 75, -59, 54, -101, 101, -125, 92, -148, 60, -149, 43, -132, 36, -146, -15, -104, -79, -41, -96)
+
+[node name="Collision" parent="Objects/Decorations/Trees/TreeLarge79" index="1"]
+visible = false
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge79/Collision" index="0"]
+position = Vector2(18, -82)
+polygon = PackedVector2Array(-46, 40, -43, 11, -80, 10, -57, -9, -81, -7, -64, -22, -53, -32, -40, -39, -5, -43, 11, -37, 43, -17, 46, 1, 29, 10, 41, 35, -8, 25)
+
+[node name="TreeLarge80" parent="Objects/Decorations/Trees" instance=ExtResource("6_a8y0u")]
+material = SubResource("ShaderMaterial_avkep")
+position = Vector2(-4345, -5805)
+scale = Vector2(1, 1)
+
+[node name="OcclusionArea" parent="Objects/Decorations/Trees/TreeLarge80" index="0"]
+visible = false
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge80/OcclusionArea" index="0"]
+position = Vector2(9, -196)
+polygon = PackedVector2Array(19, -98, 77, -79, 107, -37, 133, -19, 128, 14, 97, 24, 138, 55, 120, 82, 104, 93, 14, 75, -32, 75, -59, 54, -101, 101, -125, 92, -148, 60, -149, 43, -132, 36, -146, -15, -104, -79, -41, -96)
+
+[node name="Collision" parent="Objects/Decorations/Trees/TreeLarge80" index="1"]
+visible = false
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge80/Collision" index="0"]
 position = Vector2(18, -82)
 polygon = PackedVector2Array(-46, 40, -43, 11, -80, 10, -57, -9, -81, -7, -64, -22, -53, -32, -40, -39, -5, -43, 11, -37, 43, -17, 46, 1, 29, 10, 41, 35, -8, 25)
 
@@ -2916,6 +2955,44 @@ polygon = PackedVector2Array(19, -98, 77, -79, 107, -37, 133, -19, 128, 14, 97, 
 visible = false
 
 [node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge25/Collision" index="0"]
+position = Vector2(18, -82)
+polygon = PackedVector2Array(-46, 40, -43, 11, -80, 10, -57, -9, -81, -7, -64, -22, -53, -32, -40, -39, -5, -43, 11, -37, 43, -17, 46, 1, 29, 10, 41, 35, -8, 25)
+
+[node name="TreeLarge81" parent="Objects/Decorations/Trees" instance=ExtResource("6_a8y0u")]
+material = SubResource("ShaderMaterial_avkep")
+position = Vector2(1367, -4655)
+scale = Vector2(1, 1)
+
+[node name="OcclusionArea" parent="Objects/Decorations/Trees/TreeLarge81" index="0"]
+visible = false
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge81/OcclusionArea" index="0"]
+position = Vector2(9, -196)
+polygon = PackedVector2Array(19, -98, 77, -79, 107, -37, 133, -19, 128, 14, 97, 24, 138, 55, 120, 82, 104, 93, 14, 75, -32, 75, -59, 54, -101, 101, -125, 92, -148, 60, -149, 43, -132, 36, -146, -15, -104, -79, -41, -96)
+
+[node name="Collision" parent="Objects/Decorations/Trees/TreeLarge81" index="1"]
+visible = false
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge81/Collision" index="0"]
+position = Vector2(18, -82)
+polygon = PackedVector2Array(-46, 40, -43, 11, -80, 10, -57, -9, -81, -7, -64, -22, -53, -32, -40, -39, -5, -43, 11, -37, 43, -17, 46, 1, 29, 10, 41, 35, -8, 25)
+
+[node name="TreeLarge82" parent="Objects/Decorations/Trees" instance=ExtResource("6_a8y0u")]
+material = SubResource("ShaderMaterial_avkep")
+position = Vector2(731, -4655)
+scale = Vector2(1, 1)
+
+[node name="OcclusionArea" parent="Objects/Decorations/Trees/TreeLarge82" index="0"]
+visible = false
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge82/OcclusionArea" index="0"]
+position = Vector2(9, -196)
+polygon = PackedVector2Array(19, -98, 77, -79, 107, -37, 133, -19, 128, 14, 97, 24, 138, 55, 120, 82, 104, 93, 14, 75, -32, 75, -59, 54, -101, 101, -125, 92, -148, 60, -149, 43, -132, 36, -146, -15, -104, -79, -41, -96)
+
+[node name="Collision" parent="Objects/Decorations/Trees/TreeLarge82" index="1"]
+visible = false
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Trees/TreeLarge82/Collision" index="0"]
 position = Vector2(18, -82)
 polygon = PackedVector2Array(-46, 40, -43, 11, -80, 10, -57, -9, -81, -7, -64, -22, -53, -32, -40, -39, -5, -43, 11, -37, 43, -17, 46, 1, 29, 10, 41, 35, -8, 25)
 
@@ -4966,16 +5043,6 @@ visible = false
 [node name="Collision" parent="Objects/Decorations/Misc/ElvenLanternPost5" index="1"]
 visible = false
 
-[node name="ElvenLanternPost6" parent="Objects/Decorations/Misc" instance=ExtResource("17_y6deb")]
-material = SubResource("ShaderMaterial_gq2if")
-position = Vector2(361, 915)
-
-[node name="OcclusionArea" parent="Objects/Decorations/Misc/ElvenLanternPost6" index="0"]
-visible = false
-
-[node name="Collision" parent="Objects/Decorations/Misc/ElvenLanternPost6" index="1"]
-visible = false
-
 [node name="ElvenLanternPost15" parent="Objects/Decorations/Misc" instance=ExtResource("17_y6deb")]
 material = SubResource("ShaderMaterial_gq2if")
 position = Vector2(-3976, 367)
@@ -5128,6 +5195,13 @@ material = SubResource("ShaderMaterial_lwxg6")
 position = Vector2(-2836, -4520)
 
 [node name="Collision" parent="Objects/Decorations/Misc/WoodenCrate2" index="0"]
+visible = false
+
+[node name="WoodenCrate3" parent="Objects/Decorations/Misc" instance=ExtResource("18_og1vs")]
+material = SubResource("ShaderMaterial_lwxg6")
+position = Vector2(-4864, -5585)
+
+[node name="Collision" parent="Objects/Decorations/Misc/WoodenCrate3" index="0"]
 visible = false
 
 [node name="RockCluster" parent="Objects/Decorations/Misc" instance=ExtResource("19_2wyq8")]
@@ -6682,9 +6756,11 @@ position = Vector2(4608, 1377)
 [node name="MagicalPondLily" parent="Objects/Decorations/Misc" instance=ExtResource("26_5q0nq")]
 position = Vector2(-5597, 2441)
 
-[node name="AncientRunebox" parent="Objects/Decorations/Misc" instance=ExtResource("29_kmb1v")]
-position = Vector2(-4899, -5527)
-scale = Vector2(0.5, 0.5)
+[node name="ElvenLanternPostV2" parent="Objects/Decorations/Misc" instance=ExtResource("29_kmb1v")]
+position = Vector2(312, 915)
+
+[node name="ElvenLanternPostV3" parent="Objects/Decorations/Misc" instance=ExtResource("29_kmb1v")]
+position = Vector2(-367, 915)
 
 [node name="Fences" type="Node2D" parent="Objects/Decorations"]
 
@@ -7928,6 +8004,7 @@ visible = false
 visible = false
 
 [node name="Player" parent="Objects" instance=ExtResource("5_eb6dy")]
+position = Vector2(0, 557)
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 
@@ -7973,6 +8050,8 @@ visible = false
 [editable path="Objects/Decorations/Trees/TreeLarge30"]
 [editable path="Objects/Decorations/Trees/TreeLarge31"]
 [editable path="Objects/Decorations/Trees/TreeLarge39"]
+[editable path="Objects/Decorations/Trees/TreeLarge79"]
+[editable path="Objects/Decorations/Trees/TreeLarge80"]
 [editable path="Objects/Decorations/Trees/TreeLarge22"]
 [editable path="Objects/Decorations/Trees/TreeLarge23"]
 [editable path="Objects/Decorations/Trees/TreeLarge32"]
@@ -7984,6 +8063,8 @@ visible = false
 [editable path="Objects/Decorations/Trees/TreeLarge38"]
 [editable path="Objects/Decorations/Trees/TreeLarge24"]
 [editable path="Objects/Decorations/Trees/TreeLarge25"]
+[editable path="Objects/Decorations/Trees/TreeLarge81"]
+[editable path="Objects/Decorations/Trees/TreeLarge82"]
 [editable path="Objects/Decorations/Trees/TreeLarge70"]
 [editable path="Objects/Decorations/Trees/TreeLarge71"]
 [editable path="Objects/Decorations/Trees/TreeLarge72"]
@@ -8148,7 +8229,6 @@ visible = false
 [editable path="Objects/Decorations/Misc/ElvenLanternPost4"]
 [editable path="Objects/Decorations/Misc/ElvenLanternPost16"]
 [editable path="Objects/Decorations/Misc/ElvenLanternPost5"]
-[editable path="Objects/Decorations/Misc/ElvenLanternPost6"]
 [editable path="Objects/Decorations/Misc/ElvenLanternPost15"]
 [editable path="Objects/Decorations/Misc/ElvenLanternPost17"]
 [editable path="Objects/Decorations/Misc/ElvenLanternPost18"]
@@ -8165,6 +8245,7 @@ visible = false
 [editable path="Objects/Decorations/Misc/ElvenLanternPost3"]
 [editable path="Objects/Decorations/Misc/WoodenCrate"]
 [editable path="Objects/Decorations/Misc/WoodenCrate2"]
+[editable path="Objects/Decorations/Misc/WoodenCrate3"]
 [editable path="Objects/Decorations/Misc/RockCluster"]
 [editable path="Objects/Decorations/Misc/RockCluster2"]
 [editable path="Objects/Decorations/Misc/RockCluster4"]
