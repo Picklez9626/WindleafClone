@@ -1,4 +1,4 @@
-[gd_scene load_steps=389 format=4 uid="uid://bseni4emokvoc"]
+[gd_scene load_steps=390 format=4 uid="uid://bseni4emokvoc"]
 
 [ext_resource type="Script" uid="uid://cv5pll6bbkokc" path="res://scripts/main.gd" id="1_tipki"]
 [ext_resource type="PackedScene" uid="uid://brei2wr365tj8" path="res://scenes/objects/farm_field_tilled.tscn" id="2_trceg"]
@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://bom475llhhjhw" path="res://scenes/objects/training_dummy.tscn" id="21_pm3ni"]
 [ext_resource type="PackedScene" uid="uid://v4naghun586t" path="res://scenes/objects/magical_pond_lily.tscn" id="26_5q0nq"]
 [ext_resource type="PackedScene" uid="uid://3gxnylfcgn5k" path="res://scenes/objects/elven_lantern_post_v2.tscn" id="29_kmb1v"]
+[ext_resource type="PackedScene" uid="uid://c8xuiuets0pap" path="res://scenes/objects/rock_formation_01.tscn" id="30_pibwh"]
 [ext_resource type="PackedScene" uid="uid://ck8yuo11iimw5" path="res://scenes/objects/npc_blacksmith_hammering.tscn" id="36_fuf3a"]
 
 [sub_resource type="Image" id="Image_kmb1v"]
@@ -4579,6 +4580,102 @@ scale = Vector2(2.5, 2.5)
 visible = false
 polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
 
+[node name="Bush75" parent="Objects/Decorations/Misc" instance=ExtResource("14_jbj1t")]
+material = SubResource("ShaderMaterial_y5dkp")
+position = Vector2(-4698, -3255)
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush75/Collision" index="0"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Collision2" type="StaticBody2D" parent="Objects/Decorations/Misc/Bush75"]
+position = Vector2(6030, -3517.5)
+scale = Vector2(2.5, 2.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush75/Collision2"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Bush76" parent="Objects/Decorations/Misc" instance=ExtResource("14_jbj1t")]
+material = SubResource("ShaderMaterial_y5dkp")
+position = Vector2(-4859, -3257)
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush76/Collision" index="0"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Collision2" type="StaticBody2D" parent="Objects/Decorations/Misc/Bush76"]
+position = Vector2(6030, -3517.5)
+scale = Vector2(2.5, 2.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush76/Collision2"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Bush77" parent="Objects/Decorations/Misc" instance=ExtResource("14_jbj1t")]
+material = SubResource("ShaderMaterial_y5dkp")
+position = Vector2(-4698, -3159)
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush77/Collision" index="0"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Collision2" type="StaticBody2D" parent="Objects/Decorations/Misc/Bush77"]
+position = Vector2(6030, -3517.5)
+scale = Vector2(2.5, 2.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush77/Collision2"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Bush78" parent="Objects/Decorations/Misc" instance=ExtResource("14_jbj1t")]
+material = SubResource("ShaderMaterial_y5dkp")
+position = Vector2(-4859, -3159)
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush78/Collision" index="0"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Collision2" type="StaticBody2D" parent="Objects/Decorations/Misc/Bush78"]
+position = Vector2(6030, -3517.5)
+scale = Vector2(2.5, 2.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush78/Collision2"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Bush79" parent="Objects/Decorations/Misc" instance=ExtResource("14_jbj1t")]
+material = SubResource("ShaderMaterial_y5dkp")
+position = Vector2(-4698, -3054)
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush79/Collision" index="0"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Collision2" type="StaticBody2D" parent="Objects/Decorations/Misc/Bush79"]
+position = Vector2(6030, -3517.5)
+scale = Vector2(2.5, 2.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush79/Collision2"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Bush80" parent="Objects/Decorations/Misc" instance=ExtResource("14_jbj1t")]
+material = SubResource("ShaderMaterial_y5dkp")
+position = Vector2(-4859, -3054)
+
+[node name="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush80/Collision" index="0"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
+[node name="Collision2" type="StaticBody2D" parent="Objects/Decorations/Misc/Bush80"]
+position = Vector2(6030, -3517.5)
+scale = Vector2(2.5, 2.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Objects/Decorations/Misc/Bush80/Collision2"]
+visible = false
+polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47, 24, -16, 27, -73, 6)
+
 [node name="Bush04" parent="Objects/Decorations/Misc" instance=ExtResource("14_jbj1t")]
 material = SubResource("ShaderMaterial_y5dkp")
 position = Vector2(1076, -2505)
@@ -5294,22 +5391,6 @@ material = SubResource("ShaderMaterial_lwxg6")
 position = Vector2(-4864, -5585)
 
 [node name="Collision" parent="Objects/Decorations/Misc/WoodenCrate3" index="0"]
-visible = false
-
-[node name="RockCluster" parent="Objects/Decorations/Misc" instance=ExtResource("19_2wyq8")]
-material = SubResource("ShaderMaterial_2b86i")
-position = Vector2(-4732, -2934)
-scale = Vector2(1, 1)
-
-[node name="Collision" parent="Objects/Decorations/Misc/RockCluster" index="0"]
-visible = false
-
-[node name="RockCluster2" parent="Objects/Decorations/Misc" instance=ExtResource("19_2wyq8")]
-material = SubResource("ShaderMaterial_2b86i")
-position = Vector2(2735, 3432)
-scale = Vector2(1, 1)
-
-[node name="Collision" parent="Objects/Decorations/Misc/RockCluster2" index="0"]
 visible = false
 
 [node name="RockCluster4" parent="Objects/Decorations/Misc" instance=ExtResource("19_2wyq8")]
@@ -6854,6 +6935,12 @@ position = Vector2(312, 915)
 [node name="ElvenLanternPostV3" parent="Objects/Decorations/Misc" instance=ExtResource("29_kmb1v")]
 position = Vector2(-367, 915)
 
+[node name="RockFormation01" parent="Objects/Decorations/Misc" instance=ExtResource("30_pibwh")]
+position = Vector2(-3558, -3233)
+
+[node name="RockFormation02" parent="Objects/Decorations/Misc" instance=ExtResource("30_pibwh")]
+position = Vector2(2859, 3320)
+
 [node name="Fences" type="Node2D" parent="Objects/Decorations"]
 
 [node name="Bush08" parent="Objects/Decorations/Fences" instance=ExtResource("13_muem4")]
@@ -8276,6 +8363,12 @@ scale = Vector2(0.2, 0.2)
 [editable path="Objects/Decorations/Trees/TreePine35"]
 [editable path="Objects/Decorations/Trees/TreePine36"]
 [editable path="Objects/Decorations/Misc/Bush03"]
+[editable path="Objects/Decorations/Misc/Bush75"]
+[editable path="Objects/Decorations/Misc/Bush76"]
+[editable path="Objects/Decorations/Misc/Bush77"]
+[editable path="Objects/Decorations/Misc/Bush78"]
+[editable path="Objects/Decorations/Misc/Bush79"]
+[editable path="Objects/Decorations/Misc/Bush80"]
 [editable path="Objects/Decorations/Misc/Bush04"]
 [editable path="Objects/Decorations/Misc/Bush07"]
 [editable path="Objects/Decorations/Misc/Bush05"]
@@ -8350,8 +8443,6 @@ scale = Vector2(0.2, 0.2)
 [editable path="Objects/Decorations/Misc/WoodenCrate"]
 [editable path="Objects/Decorations/Misc/WoodenCrate2"]
 [editable path="Objects/Decorations/Misc/WoodenCrate3"]
-[editable path="Objects/Decorations/Misc/RockCluster"]
-[editable path="Objects/Decorations/Misc/RockCluster2"]
 [editable path="Objects/Decorations/Misc/RockCluster4"]
 [editable path="Objects/Decorations/Misc/RockCluster5"]
 [editable path="Objects/Decorations/Misc/RockCluster6"]
