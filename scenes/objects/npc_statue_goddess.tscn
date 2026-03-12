@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ddqelico3f0cv" path="res://assets/sprites/npc/StatueGoddes-idle.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://irurmuhgcckd" path="res://scripts/npc_idle.gd" id="2_idle"]
-[ext_resource type="AudioStream" uid="uid://dn32rkqxikduc" path="res://assets/sounds/idle/StatueGoddess.mp3" id="3_sfx"]
+[ext_resource type="AudioStream" uid="uid://bebngwmcv8etx" path="res://assets/sounds/idle/StatueGoddess.mp3" id="3_sfx"]
 
 [node name="NpcStatueGoddess" type="Sprite2D"]
 scale = Vector2(0.25, 0.25)
@@ -21,6 +21,5 @@ polygon = PackedVector2Array(-26, -70, -3, -90, 6, -89, 9, -79, 19, -69, 32, -53
 
 [node name="IdleSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_sfx")
-volume_db = 10.0
 autoplay = true
 max_distance = 800.0

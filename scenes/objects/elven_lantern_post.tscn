@@ -24,12 +24,12 @@ scale = Vector2(2.5, 2.5)
 collision_layer = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="OcclusionArea"]
-position = Vector2(6, 0)
-polygon = PackedVector2Array(6, -25, 16, -10, 21, 7, 9, 20, -30, 13, -34, -2, -18, -24)
+position = Vector2(12, -44)
+polygon = PackedVector2Array(28, -132, 23, -86, 2, -64, -2, -32, 10, -10, 7, 4, 1, 25, -11, 21, -23, 24, -29, 16, -23, -13, -25, -38, -21, -87, -28, -83, -37, -91, -40, -137, -17, -172, 6, -169, 27, -158)
 
 [node name="Collision" type="StaticBody2D" parent="."]
 scale = Vector2(2.5, 2.5)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
-position = Vector2(0, -43)
-polygon = PackedVector2Array(-5, -76, -17, -86, -23, -95, -28, -119, -29, -137, -10, -150, -10, -166, -5, -176, 38, -162, 34, -88, 11, -68, 13, 18, -13, 18, -17, 11, -8, -61, -14, -74)
+position = Vector2(0, -3)
+polygon = PackedVector2Array(-5, -20, 13, -16, 24, -5, 26, 11, 11, 20, -18, 20, -28, 4, -18, -8)

@@ -23,7 +23,7 @@ polygon = PackedVector2Array(-20, -67, -8, -99, 5, -97, 9, -79, 21, -72, 25, -47
 
 [node name="IdleSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_sfx")
-volume_db = 10.0
+volume_db = 1.0
 autoplay = true
 max_distance = 800.0
 script = ExtResource("4_loop")
