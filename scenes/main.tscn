@@ -1,4 +1,4 @@
-[gd_scene load_steps=388 format=4 uid="uid://bseni4emokvoc"]
+[gd_scene load_steps=389 format=4 uid="uid://bseni4emokvoc"]
 
 [ext_resource type="Script" uid="uid://cv5pll6bbkokc" path="res://scripts/main.gd" id="1_tipki"]
 [ext_resource type="PackedScene" uid="uid://brei2wr365tj8" path="res://scenes/objects/farm_field_tilled.tscn" id="2_trceg"]
@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://bom475llhhjhw" path="res://scenes/objects/training_dummy.tscn" id="21_pm3ni"]
 [ext_resource type="PackedScene" uid="uid://v4naghun586t" path="res://scenes/objects/magical_pond_lily.tscn" id="26_5q0nq"]
 [ext_resource type="PackedScene" uid="uid://3gxnylfcgn5k" path="res://scenes/objects/elven_lantern_post_v2.tscn" id="29_kmb1v"]
+[ext_resource type="PackedScene" uid="uid://ck8yuo11iimw5" path="res://scenes/objects/npc_blacksmith_hammering.tscn" id="36_fuf3a"]
 
 [sub_resource type="Image" id="Image_kmb1v"]
 data = {
@@ -8095,7 +8096,13 @@ visible = false
 visible = false
 
 [node name="Player" parent="Objects" instance=ExtResource("5_eb6dy")]
-position = Vector2(0, 557)
+position = Vector2(-5328, -5215)
+
+[node name="NPCS" type="Node2D" parent="Objects"]
+
+[node name="NpcBlacksmithHammering" parent="Objects/NPCS" instance=ExtResource("36_fuf3a")]
+position = Vector2(-5271, -5435)
+scale = Vector2(0.2, 0.2)
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 

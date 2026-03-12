@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://ck8yuo11iimw5"]
+
+[ext_resource type="Texture2D" uid="uid://dc67pcxjxxber" path="res://assets/sprites/npc/base/Blacksmith-iso_custom_blacksmith_idle_down-v1.png" id="1_tex"]
+[ext_resource type="Script" uid="uid://irurmuhgcckd" path="res://scripts/npc_idle.gd" id="2_idle"]
+[ext_resource type="AudioStream" uid="uid://vr8ea64gikf6" path="res://assets/sounds/idle/Blacksmith.mp3" id="3_sfx"]
+[ext_resource type="Script" uid="uid://d0s6a4pafsxyc" path="res://scripts/loop_with_delay.gd" id="4_mim6g"]
+
+[node name="NpcBlacksmithHammering" type="Sprite2D"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_tex")
+offset = Vector2(0, -1024)
+flip_h = true
+hframes = 8
+vframes = 8
+script = ExtResource("2_idle")
+fps = 15.0
+
+[node name="Collision" type="StaticBody2D" parent="."]
+scale = Vector2(4, 4)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
+visible = false
+position = Vector2(-6, -218)
+polygon = PackedVector2Array(-26, -69, -15, -79, 6, -89, 11, -87, 18, -69, 29, -55, 40, -56, 48, -32, 39, 5, 30, 10, -30, 10)
+
+[node name="HammeringSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_sfx")
+volume_db = 10.0
+autoplay = true
+max_distance = 800.0
+script = ExtResource("4_mim6g")
+delay_seconds = 0.0
