@@ -1,6 +1,6 @@
 # Image Generation Prompts for Windleaf
-Save all images to: C:\Work\New\Hobby\Windleaf\assets\img\
-The filename for each image is listed next to the ### heading (e.g. "### 1. grass.png" means save as C:\Work\New\Hobby\Windleaf\assets\img\grass.png).
+Save all images to: C:\Work\New\Hobby\Windleaf\assets\img\unassigned-raw
+The filename for each image is listed next to the ### heading (e.g. "### 1. grass.png" means save as C:\Work\New\Hobby\Windleaf\assets\img\unassigned-raw\grass.png).
 Generate in Gemini via Antigravity. Square aspect ratio unless noted.
 Generate them one at a time, show me each result, and wait for my approval before moving to the next.
 
@@ -227,3 +227,147 @@ Female medieval armor merchant NPC character sprite. Seen from a slightly top-do
 
 ### 40. npc_goddess_elf.png ✅ APPROVED
 A divine elven goddess lookalike NPC character sprite (tied to the guardian statue). Seen from a slightly top-down 3/4 RPG angle. She should look ethereal and majestic, wearing ancient flowing white/silver garments, gentle glowing aura, long flowing hair, looking like a quest giver. Hand-drawn storybook fantasy style with thick outlines. Centered on a solid #C87533 orange-brown background.
+
+---
+
+## Player Characters
+These are base player character sprites. They must match the hand-drawn storybook fantasy style with thick outlines and warm earthy tones, same as the NPC sprites.
+
+**IMPORTANT:** Both male and female characters should share the same proportions, stance, and visual weight so they feel like they belong in the same game.
+
+### 41. player_male_bow.png ✅ APPROVED
+Male human archer player character sprite. Seen from a slightly top-down 3/4 RPG angle. A lean, athletic young male adventurer in simple leather armor — fitted leather chest piece, bracers, sturdy boots, a quiver of arrows on his back. He holds a wooden recurve bow at rest in his left hand, right hand relaxed at his side. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown and forest green tones. Centered on a solid #C87533 orange-brown background.
+
+### 42. player_female_bow.png ✅ APPROVED
+Female human archer player character sprite. Seen from a slightly top-down 3/4 RPG angle. A lean, athletic young female adventurer in simple leather armor — fitted leather chest piece, bracers, sturdy boots, a quiver of arrows on her back. She holds a wooden recurve bow at rest in her left hand, right hand relaxed at her side. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown and forest green tones. Centered on a solid #C87533 orange-brown background.
+
+### 43. player_male_base.png ✅ APPROVED
+Male human player character sprite. Seen from a slightly top-down 3/4 RPG angle. A lean, athletic young male adventurer in simple leather armor — fitted leather chest piece, bracers, sturdy boots. He stands unarmed at rest, hands relaxed at his sides. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown and forest green tones. Centered on a solid #C87533 orange-brown background.
+
+### 44. player_female_base.png ✅ APPROVED
+Female human player character sprite. Seen from a slightly top-down 3/4 RPG angle. A lean, athletic young female adventurer in simple leather armor — fitted leather chest piece, bracers, sturdy boots. She stands unarmed at rest, hands relaxed at her sides. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown and forest green tones. Centered on a solid #C87533 orange-brown background.
+
+---
+
+## Additional Environment Objects
+
+### 45. market_stall.png
+Open-air medieval market stall with a colorful cloth canopy (warm red and gold stripes), wooden counter displaying wares, crates and barrels stacked behind it. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 46. hay_cart.png
+Wooden farm cart filled with golden hay, two large wooden wheels, simple handles for pulling. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 47. stone_archway.png
+Medieval stone archway entrance gate, wide enough for a road to pass through, weathered grey stone with moss, iron lantern hanging from the top center. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 48. notice_board.png
+Wooden community notice board on two posts, covered with pinned parchment notes and wanted posters, slightly weathered. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 49. horse_stable.png
+Small open-front wooden horse stable with a thatched roof, hay on the ground, a wooden fence pen attached to the side. No horse — just the empty building. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 50. water_wheel_mill.png
+Medieval water mill building with a large wooden water wheel on one side, stone and timber construction, thatched roof, flour sacks stacked near the door. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 51. graveyard_fence_gate.png
+Small wrought iron gate entrance to a graveyard, flanked by short stone pillars with moss, slightly rusty and overgrown. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 52. gravestone_cluster.png
+Group of 3-4 weathered stone gravestones of varying sizes, some tilted, moss and small wildflowers growing around them. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+---
+
+## Decorative Props
+
+### 53. log_pile.png
+Stack of chopped firewood logs neatly piled, with a woodcutting axe embedded in a stump beside it. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 54. hanging_banner.png
+Medieval cloth banner hanging from a horizontal wooden pole mounted on a stone wall bracket. Deep red fabric with a simple gold crest/emblem. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 55. weapon_rack.png
+Wooden weapon display rack holding swords, a spear, and a shield, standing upright on its own. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 56. potion_shelf.png
+Small freestanding wooden shelf filled with colorful potion bottles, flasks, and jars of various sizes and colors — reds, blues, greens, purples. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 57. fishing_dock.png
+Small wooden fishing dock extending out over water, a few planks wide, with a rope-tied post and a hanging lantern at the end. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 58. scarecrow.png
+Ragged scarecrow on a wooden cross frame in a farm field, wearing a tattered hat and patched burlap clothes, straw poking out at the joints. Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+---
+
+## Monsters / Mobs
+
+### 59. mob_forest_wolf.png
+Wild forest wolf in an aggressive stance, fur bristled, teeth bared. Dark grey and brown fur with golden eyes. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 60. mob_skeleton_warrior.png
+Undead skeleton warrior holding a rusty sword and a cracked wooden shield, wearing tattered remnants of old armor. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, pale bone whites and rusty brown tones. Centered on a solid #C87533 orange-brown background.
+
+### 61. mob_forest_spider.png
+Large forest spider about the size of a dog, dark green and brown coloring with hairy legs, multiple glowing red eyes. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, dark earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 62. mob_goblin.png
+Small green goblin holding a crude wooden club, wearing a ragged loincloth and a scavenged leather shoulder pad, sneering expression. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 63. mob_slime.png
+Round translucent green slime creature with a simple cute face (two dots for eyes, small open mouth), slightly wobbling, small particles floating inside its body. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines. Centered on a solid #C87533 orange-brown background.
+
+### 64. mob_red_slime.png ✅ APPROVED
+Round translucent red slime creature with a simple menacing face (two glowing orange dots for eyes, a wide jagged grin), slightly wobbling, small ember-like particles floating inside its gelatinous body. Darker and more aggressive looking than a green slime — this is a tougher variant. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, warm reds and deep crimson tones. Centered on a solid #C87533 orange-brown background.
+
+### 65. mob_bandit.png
+Human bandit with a cloth mask covering the lower face, wearing mismatched scavenged leather armor, holding a short dagger in one hand. Scruffy and dangerous looking. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 65. mob_treant.png
+Ancient animated tree creature (treant), gnarled bark body with glowing green eyes formed in knotholes, mossy patches, branch-like arms reaching out. Taller than a player character. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, deep greens and browns. Centered on a solid #C87533 orange-brown background.
+
+---
+
+## Additional NPCs
+
+### 66. npc_quest_elder.png
+Elderly male village elder NPC with a long white beard, leaning on a wooden walking staff, wearing simple brown robes with a fur-trimmed cloak. Wise and kind expression. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 67. npc_stable_master.png
+Sturdy middle-aged male stable master NPC, wearing a wide-brimmed leather hat, simple work clothes, holding a coil of rope. Friendly, sun-weathered face. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 68. npc_fisherman.png
+Old male fisherman NPC sitting on a stool, wearing a floppy hat and a vest over a loose shirt, holding a fishing rod. Relaxed, peaceful posture. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 69. npc_guard.png
+Village guard NPC standing at attention, wearing simple iron chainmail over a tabard, holding a spear upright, a round shield on his back. Stern but not menacing. Seen from a slightly top-down 3/4 RPG angle. Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 45. player_male_tpose.png ✅ APPROVED
+Male human player character sprite in a perfect T-pose for 3D rigging. FRONT VIEW, straight on, full body visible head to toe. He is standing perfectly straight with both arms extended horizontally out to his sides, palms facing down, feet shoulder-width apart. PROPORTIONS ARE CRITICAL: he must be TALL and LEAN — the legs should make up roughly HALF of his total height. Long legs, slim thighs, narrow calves. Do NOT make him stocky, short, or dwarf-like. Think: tall athletic human, about 7-8 heads tall. Simple leather armor — fitted leather chest piece, bracers, sturdy boots. He is unarmed (NO BOW, NO QUIVER, NO WEAPON, nothing in hands). Hand-drawn storybook fantasy style with thick outlines, warm earthy brown and forest green tones. Centered on a solid #C87533 orange-brown background.
+
+### 46. player_female_tpose.png
+Female human player character sprite. FRONT VIEW straight on. She is standing perfectly straight in a rigid T-pose: both arms extended perfectly straight out to her sides horizontally, feet shoulder-width apart, facing the camera. PROPORTIONS ARE CRITICAL: she must be TALL and LEAN — the legs should make up roughly HALF of her total height. Long legs, slim thighs, narrow calves. Do NOT make her stocky, short, or dwarf-like. Think: tall athletic human, about 7-8 heads tall. A lean, athletic young female adventurer in simple leather armor — fitted leather chest piece, bracers, sturdy boots. She is unarmed (NO BOW, NO QUIVER, NO WEAPON). Hand-drawn storybook fantasy style with thick outlines, warm earthy brown and forest green tones. Centered on a solid #C87533 orange-brown background.
+
+---
+
+## Gear (for 3D model generation)
+These are individual gear/weapon items for converting to 3D models via Tencent HY3D. Each item should be shown ALONE — no character holding it, no other items in the image. Front view, straight on, floating in the center. These get attached to player 3D models in Blender.
+
+**IMPORTANT:** Generate each item SEPARATELY — one image per item. Keep them simple and clean so the 3D model generator produces a usable mesh.
+
+### G1. bow_starter.png ✅ APPROVED
+Simple wooden recurve bow, plain curved wood with a taut string, no ornaments or decorations. A modest starter weapon. Seen from the front, straight on, floating with nothing else in the image. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown tones. Centered on a solid #C87533 orange-brown background.
+
+### G2. quiver_starter.png ✅ APPROVED
+Simple brown leather quiver filled with 6-8 arrows, feather fletching visible at the top, a leather strap attached for wearing on the back. Seen from the front, straight on, floating with nothing else in the image. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown tones. Centered on a solid #C87533 orange-brown background.
+
+### G3. sword_short.png
+Simple short sword with a straight double-edged blade, plain leather-wrapped grip, basic cross-guard. A starter melee weapon. Seen from the front, straight on, floating with nothing else in the image. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown and grey steel tones. Centered on a solid #C87533 orange-brown background.
+
+### G4. shield_wooden.png
+Round wooden shield with iron rim and a simple iron boss in the center, leather arm straps visible on the back side slightly angled. A basic starter shield. Seen from the front, straight on, floating with nothing else in the image. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown tones. Centered on a solid #C87533 orange-brown background.
+
+### G5. staff_wooden.png
+Tall wooden mage staff, slightly gnarled natural wood, a simple glowing blue crystal mounted at the top held by twisted wooden branches. A starter magic weapon. Seen from the front, straight on, floating with nothing else in the image. Hand-drawn storybook fantasy style with thick outlines, warm earthy brown tones with blue glow at the top. Centered on a solid #C87533 orange-brown background.
+
+### G6. dagger_iron.png
+Simple iron dagger with a short straight blade, plain leather-wrapped handle, small cross-guard. A basic rogue weapon. Seen from the front, straight on, floating with nothing else in the image. Hand-drawn storybook fantasy style with thick outlines, grey steel and brown leather tones. Centered on a solid #C87533 orange-brown background.

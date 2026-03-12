@@ -45,7 +45,7 @@ func _ready() -> void:
 	_update_bars()
 
 
-func _create_bar(y_pos: float, color_top: Color, color_bottom: Color, is_hp: bool) -> void:
+func _create_bar(y_pos: float, color_top: Color, _color_bottom: Color, is_hp: bool) -> void:
 	# Background
 	var bg := Panel.new()
 	bg.position = Vector2(0, y_pos)
@@ -79,8 +79,8 @@ func _create_bar(y_pos: float, color_top: Color, color_bottom: Color, is_hp: boo
 	var text := Label.new()
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text.set_anchors_preset(Control.PRESET_FULL_RECT)
-	text.offset_right = -4
+	text.position = Vector2(0, 0)
+	text.size = Vector2(BAR_WIDTH - 4, BAR_HEIGHT)
 	text.add_theme_font_size_override("font_size", 9)
 	text.add_theme_color_override("font_color", Color(1, 1, 1, 0.7))
 	text.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))

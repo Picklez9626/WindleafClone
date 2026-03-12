@@ -4539,7 +4539,8 @@ scale = Vector2(0.557292, 0.352679)
 polygon = PackedVector2Array(-116.635, 17.0127, -141.757, -113.417, -111.252, -266.531, -28.7104, -371.442, 43.0654, -428.151, 195.589, -345.923, 324.785, -48.2021, 238.654, 87.8989, 150.729, 172.962, 102.28, 187.139, 1.79443, 82.228, -21.5327, 56.709, -39.4766, 110.583, -84.3364, 93.5698)
 
 [node name="ClutterClumpNobg2" type="Sprite2D" parent="Objects/Decorations/Misc"]
-position = Vector2(3680, 1534)
+position = Vector2(3870, 1523)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("9_85g3d")
 
 [node name="OcclusionArea" type="Area2D" parent="Objects/Decorations/Misc/ClutterClumpNobg2"]
@@ -6908,14 +6909,16 @@ polygon = PackedVector2Array(-84, -38, -63, -77, -17, -103, 56, -91, 90, -18, 47
 
 [node name="WoodenBench" parent="Objects/Decorations/Misc" instance=ExtResource("20_2f3dj")]
 material = SubResource("ShaderMaterial_b6g1r")
-position = Vector2(3894, 1759)
+position = Vector2(3922, 1704)
+scale = Vector2(0.2, 0.2)
 
 [node name="Collision" parent="Objects/Decorations/Misc/WoodenBench" index="1"]
 visible = false
 
 [node name="WoodenBarrel" parent="Objects/Decorations/Misc" instance=ExtResource("21_2f3dj")]
 material = SubResource("ShaderMaterial_hyoe7")
-position = Vector2(4608, 1377)
+position = Vector2(4593, 1389)
+scale = Vector2(0.35, 0.35)
 
 [node name="MagicalPondLily" parent="Objects/Decorations/Misc" instance=ExtResource("26_5q0nq")]
 position = Vector2(-5569, 2458)
