@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://c8awcmcevtqvx"]
+
+[ext_resource type="Texture2D" uid="uid://djon8d8hk5rxg" path="res://assets/img/decorations/circular_fence_area_nobg.png" id="1_tex"]
+[ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
+[ext_resource type="Shader" uid="uid://cns34tm1smfn8" path="res://shaders/tree_cutout.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cut"]
+shader = ExtResource("3_shader")
+shader_parameter/player_pos = Vector2(0, 0)
+shader_parameter/cutout_radius = 120.0
+shader_parameter/edge_softness = 30.0
+shader_parameter/player_behind = false
+
+[node name="CircularFenceArea" type="Sprite2D"]
+material = SubResource("ShaderMaterial_cut")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_tex")
+offset = Vector2(0, -150)
+script = ExtResource("2_cutout")
+
+[node name="Collision" type="StaticBody2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
+position = Vector2(0, 10)
+polygon = PackedVector2Array(-132, -27, -144, -65, -142, -119, -120, -168, -78, -191, -8, -205, 54, -198, 119, -162, 147, -106, 140, -39, 101, 9, 41, 35, 18, 9, 17, -41, 32, -26, 45, -31, 58, -23, 85, -35, 99, -46, 119, -59, 131, -78, 127, -104, 97, -133, 63, -150, 17, -161, 2, -160, -17, -160, -63, -151, -100, -131, -125, -108, -134, -85, -101, -47, -57, -26, -42, -32, -30, -26, -15, -39, -13, 6, -31, 26, -42, 33, -100, 11)

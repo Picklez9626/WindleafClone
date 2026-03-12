@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3 uid="uid://gaxpnepvbnra"]
 
 [ext_resource type="Texture2D" uid="uid://c1xvkf10sdvr7" path="res://assets/img/decorations/wooden_bench_nobg.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
@@ -12,23 +12,19 @@ shader_parameter/edge_softness = 30.0
 shader_parameter/player_behind = false
 
 [node name="WoodenBench" type="Sprite2D"]
+material = SubResource("ShaderMaterial_cut")
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("1_tex")
 offset = Vector2(0, -150)
-material = SubResource("ShaderMaterial_cut")
 script = ExtResource("2_cutout")
 
 [node name="OcclusionArea" type="Area2D" parent="."]
+scale = Vector2(2.5, 2.5)
 collision_layer = 0
-collision_mask = 1
-scale = Vector2(2.5000, 2.5000)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="OcclusionArea"]
-polygon = PackedVector2Array(-80, -100, 80, -100, 80, 50, -80, 50)
-debug_color = Color(0.2, 0.4, 1, 0.42)
 
 [node name="Collision" type="StaticBody2D" parent="."]
-scale = Vector2(2.5000, 2.5000)
+scale = Vector2(2.5, 2.5)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
-polygon = PackedVector2Array(-60, -40, 60, -40, 60, 30, -60, 30)
+position = Vector2(-17, -20)
+polygon = PackedVector2Array(-70, -76, 60, -145, 66, -89, 110, -61, 105, -13, -13, 55, -60, 30)

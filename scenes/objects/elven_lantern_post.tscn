@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://efiqdnifgvlx"]
+
+[ext_resource type="Texture2D" uid="uid://dcxvkynhuv7ul" path="res://assets/img/decorations/elven_lantern_post_nobg.png" id="1_tex"]
+[ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
+[ext_resource type="Shader" uid="uid://cns34tm1smfn8" path="res://shaders/tree_cutout.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cut"]
+shader = ExtResource("3_shader")
+shader_parameter/player_pos = Vector2(0, 0)
+shader_parameter/cutout_radius = 120.0
+shader_parameter/edge_softness = 30.0
+shader_parameter/player_behind = false
+
+[node name="ElvenLanternPost" type="Sprite2D"]
+material = SubResource("ShaderMaterial_cut")
+position = Vector2(-11, 60)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_tex")
+offset = Vector2(0, -250)
+script = ExtResource("2_cutout")
+
+[node name="OcclusionArea" type="Area2D" parent="."]
+scale = Vector2(2.5, 2.5)
+collision_layer = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="OcclusionArea"]
+position = Vector2(6, 0)
+polygon = PackedVector2Array(6, -25, 16, -10, 21, 7, 9, 20, -30, 13, -34, -2, -18, -24)
+
+[node name="Collision" type="StaticBody2D" parent="."]
+scale = Vector2(2.5, 2.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
+position = Vector2(0, -43)
+polygon = PackedVector2Array(-5, -76, -17, -86, -23, -95, -28, -119, -29, -137, -10, -150, -10, -166, -5, -176, 38, -162, 34, -88, 11, -68, 13, 18, -13, 18, -17, 11, -8, -61, -14, -74)

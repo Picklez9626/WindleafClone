@@ -161,6 +161,12 @@ python godogen/skills/godogen/tools/rembg_matting.py category/raw/asset_name.png
 C:/Godot/Godot_v4.4.1-stable_win64_console.exe --path "C:/Work/New/Hobby/Windleaf" --headless --import
 ```
 
+**After import, create a `.tscn` object scene** in `scenes/objects/` for each new non-tile asset. Every scene needs:
+1. Root **Sprite2D** with `tree_cutout.gd` script + `tree_cutout.gdshader` material
+2. **OcclusionArea** (Area2D) with a CollisionPolygon2D child — triggers transparency cutout
+3. **Collision** (StaticBody2D) with a CollisionPolygon2D child — blocks player movement
+4. Use existing scenes as templates (copy structure, swap texture + adjust scale/offset)
+
 ## Asset Generation Commands
 ```bash
 # Generate image (7-15 cents)

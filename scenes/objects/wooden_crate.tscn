@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3 uid="uid://cfbfsxqkeme7n"]
 
 [ext_resource type="Texture2D" uid="uid://wwyvc3lif4kp" path="res://assets/img/decorations/wooden_crate_nobg.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
@@ -19,7 +19,8 @@ offset = Vector2(0, -120)
 script = ExtResource("2_cutout")
 
 [node name="Collision" type="StaticBody2D" parent="."]
-scale = Vector2(2.0, 2.0)
+scale = Vector2(2, 2)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
-polygon = PackedVector2Array(-40, -20, 40, -20, 40, 20, -40, 20)
+position = Vector2(0, 55)
+polygon = PackedVector2Array(-130, -46, -135, -189, 4, -260, 132, -198, 136, -48, 34, 5, 5, 25, -30, 16)

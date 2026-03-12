@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3 uid="uid://c2ekytw04483k"]
 
 [ext_resource type="Texture2D" uid="uid://47d11helnovx" path="res://assets/img/buildings/shop_building_03_nobg.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
@@ -12,23 +12,23 @@ shader_parameter/edge_softness = 30.0
 shader_parameter/player_behind = false
 
 [node name="ShopBuilding03" type="Sprite2D"]
+material = SubResource("ShaderMaterial_cut")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_tex")
 offset = Vector2(0, -320)
-material = SubResource("ShaderMaterial_cut")
 script = ExtResource("2_cutout")
 
 [node name="OcclusionArea" type="Area2D" parent="."]
+scale = Vector2(2, 2)
 collision_layer = 0
-collision_mask = 1
-scale = Vector2(2.0000, 2.0000)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="OcclusionArea"]
-polygon = PackedVector2Array(-80, -100, 80, -100, 80, 50, -80, 50)
-debug_color = Color(0.2, 0.4, 1, 0.42)
+position = Vector2(12, -188)
+polygon = PackedVector2Array(-65, -78, 56, -114, 118, -4, 109, 30, 99, 43, -107, 52, -126, 0)
 
 [node name="Collision" type="StaticBody2D" parent="."]
-scale = Vector2(2.0000, 2.0000)
+scale = Vector2(2, 2)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
-polygon = PackedVector2Array(-60, -40, 60, -40, 60, 30, -60, 30)
+position = Vector2(0, -75)
+polygon = PackedVector2Array(-131, -18, -112, -62, -92, -64, -53, -62, 111, -70, 129, -41, 122, -20, 74, 9, 47, 24, 6, 54, -25, 40, 1, 20, -31, 0, -44, -5, -78, 14)
