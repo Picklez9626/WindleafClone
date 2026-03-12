@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Windleaf UI Mockups</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;600&family=MedievalSharp&family=Almendra:wght@400;700&display=swap');
+
+  body {
+    background: #2a3a2a;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    padding: 40px;
+    justify-content: center;
+  }
+
+  .mockup {
+    position: relative;
+    width: 500px;
+    height: 300px;
+    background: url('starter_village.png') center/cover;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .mockup::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .label {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #aaa;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    z-index: 10;
+    white-space: nowrap;
+  }
+
+  .hud { position: absolute; z-index: 5; }
+
+  /* ===== 1. Dark Minimal ===== */
+  .v1 .hud { top: 12px; left: 12px; }
+  .v1 .name { font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; color: #e0ddd0; margin-bottom: 4px; }
+  .v1 .level { color: #9a9580; font-size: 11px; font-family: Inter, sans-serif; }
+  .v1 .bar-wrap { position: relative; width: 180px; height: 6px; background: rgba(0,0,0,0.6); border-radius: 3px; margin-top: 4px; }
+  .v1 .bar-hp { width: 72%; height: 100%; background: linear-gradient(90deg, #8b2020, #c43c3c); border-radius: 3px; }
+  .v1 .bar-mp { width: 55%; height: 100%; background: linear-gradient(90deg, #1a3a6e, #3070c0); border-radius: 3px; }
+  .v1 .bar-text { position: absolute; right: -70px; top: 50%; transform: translateY(-50%); font-family: Inter, sans-serif; font-size: 10px; color: rgba(255,255,255,0.5); }
+
+  /* ===== 2. Fantasy Warm ===== */
+  .v2 .hud { top: 12px; left: 12px; }
+  .v2 .name { font-family: Cinzel, serif; font-size: 15px; font-weight: 700; color: #f0e6c8; text-shadow: 0 1px 3px rgba(0,0,0,0.8); margin-bottom: 2px; }
+  .v2 .level { color: #c8b888; font-size: 11px; font-family: Cinzel, serif; text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+  .v2 .bar-wrap { position: relative; width: 190px; height: 12px; background: rgba(20,12,5,0.7); border: 1px solid rgba(160,130,80,0.4); border-radius: 2px; margin-top: 5px; padding: 1px; }
+  .v2 .bar-hp { width: 72%; height: 100%; background: linear-gradient(180deg, #c44a28, #8a2a12); border-radius: 1px; }
+  .v2 .bar-mp { width: 55%; height: 100%; background: linear-gradient(180deg, #2868a8, #183860); border-radius: 1px; }
+  .v2 .bar-text { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-family: Cinzel, serif; font-size: 9px; color: rgba(255,255,255,0.7); text-shadow: 0 1px 2px rgba(0,0,0,0.9); z-index: 2; }
+
+  /* ===== 3. Ultra Clean ===== */
+  .v3 .hud { top: 14px; left: 14px; }
+  .v3 .top-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+  .v3 .name { font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: #fff; }
+  .v3 .level { color: rgba(255,255,255,0.4); font-size: 11px; font-family: Inter, sans-serif; }
+  .v3 .bar-wrap { position: relative; width: 160px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 3px; }
+  .v3 .bar-hp { width: 72%; height: 100%; background: #d44; border-radius: 2px; }
+  .v3 .bar-mp { width: 55%; height: 100%; background: #48f; border-radius: 2px; }
+  .v3 .bar-text { position: absolute; right: -58px; top: 50%; transform: translateY(-50%); font-family: Inter, sans-serif; font-size: 9px; color: rgba(255,255,255,0.35); }
+
+  /* ===== 4. Storybook ===== */
+  .v4 .hud { top: 10px; left: 10px; background: rgba(30,22,15,0.75); padding: 8px 14px; border-radius: 4px; border: 1px solid rgba(180,150,90,0.25); }
+  .v4 .name { font-family: MedievalSharp, cursive; font-size: 16px; color: #e8dcc0; margin-bottom: 2px; }
+  .v4 .level { color: #a89868; font-size: 11px; font-family: MedievalSharp, cursive; }
+  .v4 .bar-wrap { position: relative; width: 170px; height: 10px; background: rgba(0,0,0,0.5); border-radius: 4px; margin-top: 5px; }
+  .v4 .bar-hp { width: 72%; height: 100%; background: linear-gradient(90deg, #983020, #c85838); border-radius: 4px; }
+  .v4 .bar-mp { width: 55%; height: 100%; background: linear-gradient(90deg, #203870, #3860b0); border-radius: 4px; }
+  .v4 .bar-text { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: MedievalSharp, cursive; font-size: 8px; color: rgba(255,255,255,0.6); text-shadow: 0 1px 2px rgba(0,0,0,0.9); z-index: 2; }
+
+  /* ===== 5. Lineage Classic ===== */
+  .v5 .hud { top: 10px; left: 10px; }
+  .v5 .name { font-family: Almendra, serif; font-size: 15px; font-weight: 700; color: #ffd080; text-shadow: 0 0 4px rgba(200,160,60,0.4), 0 1px 2px rgba(0,0,0,0.8); margin-bottom: 3px; }
+  .v5 .level { color: #c0a860; font-size: 11px; font-family: Almendra, serif; text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+  .v5 .bar-wrap { position: relative; width: 185px; height: 11px; background: rgba(0,0,0,0.7); border: 1px solid #6a5830; margin-top: 4px; }
+  .v5 .bar-hp { width: 72%; height: 100%; background: linear-gradient(180deg, #e03020, #801810); }
+  .v5 .bar-mp { width: 55%; height: 100%; background: linear-gradient(180deg, #2060d0, #102860); }
+  .v5 .bar-text { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: Almendra, serif; font-size: 9px; color: rgba(255,255,255,0.8); text-shadow: 0 1px 2px rgba(0,0,0,0.9); z-index: 2; }
+
+  /* ===== 6. Labeled Bars ===== */
+  .v6 .hud { top: 14px; left: 14px; display: flex; align-items: center; gap: 10px; }
+  .v6 .info { display: flex; flex-direction: column; }
+  .v6 .name { font-family: Inter, sans-serif; font-size: 13px; font-weight: 600; color: #ddd; letter-spacing: 0.5px; }
+  .v6 .level { color: rgba(255,255,255,0.35); font-size: 10px; font-family: Inter, sans-serif; margin-top: 1px; }
+  .v6 .bars { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+  .v6 .bar-row { display: flex; align-items: center; gap: 6px; }
+  .v6 .bar-label { font-family: Inter, sans-serif; font-size: 9px; color: rgba(255,255,255,0.3); width: 16px; }
+  .v6 .bar-wrap { position: relative; width: 140px; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; }
+  .v6 .bar-hp { width: 72%; height: 100%; background: #c0392b; border-radius: 2px; }
+  .v6 .bar-mp { width: 55%; height: 100%; background: #2e6db4; border-radius: 2px; }
+  .v6 .bar-text { font-family: Inter, sans-serif; font-size: 9px; color: rgba(255,255,255,0.3); margin-left: 6px; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- 1 — numbers to the right of bars -->
+<div class="mockup v1">
+  <div class="hud">
+    <div class="name">Windleaf <span class="level">Lv. 12</span></div>
+    <div class="bar-wrap"><div class="bar-hp"></div><span class="bar-text">362 / 500</span></div>
+    <div class="bar-wrap"><div class="bar-mp"></div><span class="bar-text">138 / 250</span></div>
+  </div>
+  <div class="label">1 — Dark Minimal (numbers right)</div>
+</div>
+
+<!-- 2 — numbers inside bars, right-aligned -->
+<div class="mockup v2">
+  <div class="hud">
+    <div class="name">Windleaf <span class="level">Lv. 12</span></div>
+    <div class="bar-wrap"><div class="bar-hp"></div><span class="bar-text">362 / 500</span></div>
+    <div class="bar-wrap"><div class="bar-mp"></div><span class="bar-text">138 / 250</span></div>
+  </div>
+  <div class="label">2 — Fantasy Warm (numbers inside right)</div>
+</div>
+
+<!-- 3 — numbers to the right, very subtle -->
+<div class="mockup v3">
+  <div class="hud">
+    <div class="top-line">
+      <div class="name">Windleaf</div>
+      <div class="level">Lv. 12</div>
+    </div>
+    <div class="bar-wrap"><div class="bar-hp"></div><span class="bar-text">362 / 500</span></div>
+    <div class="bar-wrap"><div class="bar-mp"></div><span class="bar-text">138 / 250</span></div>
+  </div>
+  <div class="label">3 — Ultra Clean (numbers right, faint)</div>
+</div>
+
+<!-- 4 — numbers centered inside bars -->
+<div class="mockup v4">
+  <div class="hud">
+    <div class="name">Windleaf <span class="level">Lv. 12</span></div>
+    <div class="bar-wrap"><div class="bar-hp"></div><span class="bar-text">362 / 500</span></div>
+    <div class="bar-wrap"><div class="bar-mp"></div><span class="bar-text">138 / 250</span></div>
+  </div>
+  <div class="label">4 — Storybook (numbers centered)</div>
+</div>
+
+<!-- 5 — numbers centered inside bars, bold -->
+<div class="mockup v5">
+  <div class="hud">
+    <div class="name">Windleaf <span class="level">Lv. 12</span></div>
+    <div class="bar-wrap"><div class="bar-hp"></div><span class="bar-text">362 / 500</span></div>
+    <div class="bar-wrap"><div class="bar-mp"></div><span class="bar-text">138 / 250</span></div>
+  </div>
+  <div class="label">5 — Lineage Classic (numbers centered)</div>
+</div>
+
+<!-- 6 — numbers after the bar row -->
+<div class="mockup v6">
+  <div class="hud">
+    <div class="info">
+      <div class="name">Windleaf</div>
+      <div class="level">Lv. 12</div>
+      <div class="bars">
+        <div class="bar-row"><span class="bar-label">HP</span><div class="bar-wrap"><div class="bar-hp"></div></div><span class="bar-text">362 / 500</span></div>
+        <div class="bar-row"><span class="bar-label">MP</span><div class="bar-wrap"><div class="bar-mp"></div></div><span class="bar-text">138 / 250</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="label">6 — Labeled (numbers after)</div>
+</div>
+
+</body>
+</html>
