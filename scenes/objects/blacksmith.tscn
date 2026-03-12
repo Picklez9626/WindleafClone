@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3 uid="uid://bxxvaabrjuy4h"]
 
 [ext_resource type="Texture2D" uid="uid://ba4q2wcnlbkm0" path="res://assets/img/buildings/blacksmith_nobg.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
@@ -12,23 +12,25 @@ shader_parameter/edge_softness = 30.0
 shader_parameter/player_behind = false
 
 [node name="Blacksmith" type="Sprite2D"]
+material = SubResource("ShaderMaterial_cut")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_tex")
 offset = Vector2(0, -320)
-material = SubResource("ShaderMaterial_cut")
 script = ExtResource("2_cutout")
 
 [node name="OcclusionArea" type="Area2D" parent="."]
+scale = Vector2(2, 2)
 collision_layer = 0
-collision_mask = 1
-scale = Vector2(2.0000, 2.0000)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="OcclusionArea"]
-polygon = PackedVector2Array(-80, -100, 80, -100, 80, 50, -80, 50)
-debug_color = Color(0.2, 0.4, 1, 0.42)
+visible = false
+position = Vector2(-43, -175)
+polygon = PackedVector2Array(-81, -22, -92, -21, -58, -65, 67, -123, 78, -103, 99, -102, 112, -95, 113, -72, 152, -58, 180, -19, 171, 14, 44, -14, 24, -15, -80, 44)
 
 [node name="Collision" type="StaticBody2D" parent="."]
-scale = Vector2(2.0000, 2.0000)
+scale = Vector2(2, 2)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
-polygon = PackedVector2Array(-60, -40, 60, -40, 60, 30, -60, 30)
+visible = false
+position = Vector2(16, -72)
+polygon = PackedVector2Array(-149, -53, -136, -61, -123, -70, -32, -120, 112, -88, 120, -40, 56, 16, 24, 0, -24, 48, -32, 48, -32, 24, -24, 16, -24, 8, 16, -16, 24, -16, 32, -8, 64, -32, 48, -40, 24, -40, -24, -64, -24, -80, -32, -80, -48, -64, -72, -48, -88, -40, -72, -24, -72, -16, -80, -16, -95, -13, -104, -8, -119, -15, -120, -28, -128, -28, -142, -25, -162, -34, -157, -43)

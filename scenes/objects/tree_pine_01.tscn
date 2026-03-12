@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=5 format=3 uid="uid://bj1u5x1fj3huv"]
 
 [ext_resource type="Texture2D" uid="uid://f1bgt1ae7ogb" path="res://assets/img/trees/tree_pine_01_nobg.png" id="1_tex"]
 [ext_resource type="Script" uid="uid://cfrferv1kpgsd" path="res://scripts/tree_cutout.gd" id="2_cutout"]
@@ -19,16 +19,17 @@ offset = Vector2(0, -400)
 script = ExtResource("2_cutout")
 
 [node name="OcclusionArea" type="Area2D" parent="."]
-collision_layer = 0
-collision_mask = 1
 scale = Vector2(2.5, 2.5)
+collision_layer = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="OcclusionArea"]
-polygon = PackedVector2Array(-80, -100, 80, -100, 80, 50, -80, 50)
-debug_color = Color(0.2, 0.4, 1, 0.42)
+position = Vector2(0, -147.725)
+scale = Vector2(1, 1.24974)
+polygon = PackedVector2Array(-45, -102.641, 30, -103.441, 72, 37.388, 65, 46.99, 34, 55.7918, 10, 54.1915, -22, 55.7918, -55.3157, 52.465, -70, 40.5887, -49.4574, -77.1037)
 
 [node name="Collision" type="StaticBody2D" parent="."]
 scale = Vector2(2.5, 2.5)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
-polygon = PackedVector2Array(-60, -40, 60, -40, 60, 30, -60, 30)
+position = Vector2(12, -55)
+polygon = PackedVector2Array(-17, -34, -5, -32, -1, 2, -21, 5)
