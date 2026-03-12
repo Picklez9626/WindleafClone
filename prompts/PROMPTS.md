@@ -225,5 +225,5 @@ Male medieval weapon merchant NPC character sprite. Seen from a slightly top-dow
 ### 39. npc_armor_merchant.png ✅ APPROVED
 Female medieval armor merchant NPC character sprite. Seen from a slightly top-down 3/4 RPG angle. She should look tough and practical, wearing a padded gambeson or simple leather armor, carrying a shield or inspecting a helmet. Hand-drawn storybook fantasy style with thick outlines. Centered on a solid #C87533 orange-brown background.
 
-### 40. npc_goddess_elf.png
+### 40. npc_goddess_elf.png ✅ APPROVED
 A divine elven goddess lookalike NPC character sprite (tied to the guardian statue). Seen from a slightly top-down 3/4 RPG angle. She should look ethereal and majestic, wearing ancient flowing white/silver garments, gentle glowing aura, long flowing hair, looking like a quest giver. Hand-drawn storybook fantasy style with thick outlines. Centered on a solid #C87533 orange-brown background.

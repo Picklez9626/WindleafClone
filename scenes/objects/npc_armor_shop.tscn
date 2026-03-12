@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://blx6dx2d6y0g"]
+
+[ext_resource type="Texture2D" uid="uid://bmybvj3cnx5tw" path="res://assets/sprites/npc/ArmorShop-idle.png" id="1_tex"]
+[ext_resource type="Script" uid="uid://irurmuhgcckd" path="res://scripts/npc_idle.gd" id="2_idle"]
+[ext_resource type="AudioStream" uid="uid://bmd61ix6j68ko" path="res://assets/sounds/idle/ArmorShop.mp3" id="3_sfx"]
+[ext_resource type="Script" uid="uid://d0s6a4pafsxyc" path="res://scripts/loop_with_delay.gd" id="4_loop"]
+
+[node name="NpcArmorShop" type="Sprite2D"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_tex")
+offset = Vector2(0, -1024)
+hframes = 8
+vframes = 8
+script = ExtResource("2_idle")
+
+[node name="Collision" type="StaticBody2D" parent="."]
+scale = Vector2(4, 4)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collision"]
+visible = false
+position = Vector2(0, -209)
+polygon = PackedVector2Array(-20, -67, -8, -99, 5, -97, 9, -79, 21, -72, 25, -47, 16, -26, 20, 10, -20, 10)
+
+[node name="IdleSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_sfx")
+volume_db = 10.0
+autoplay = true
+max_distance = 800.0
+script = ExtResource("4_loop")
+delay_seconds = 0.0
