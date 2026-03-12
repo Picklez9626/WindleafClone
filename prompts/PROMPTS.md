@@ -205,3 +205,25 @@ A small, heavily ornate wooden and silver lockbox sitting on the ground. Seen fr
 ### 35. magical_bridge_segment.png ✅ APPROVED
 A very short, single modular segment of an elven footbridge (just a few planks wide). Seen from a top-down isometric angle (~35 degrees). Hand-drawn storybook fantasy style with thick outlines. Made of pale enchanted wood with glowing silver borders, curved elegantly. The side railings features small floating crystals instead of wooden posts. The ends should be completely flat/clean so another piece can connect. Centered on a solid #C87533 orange-brown background.
 
+
+---
+
+## NPCs (Characters)
+These are characters for the game. They must match the hand-drawn storybook fantasy style, thick outlines, and warm earthy tones. 
+**IMPORTANT:** The perspective should be consistent with the environment (isometric top-down ~35 degrees) but since they are characters, they can be viewed slightly more from a 3/4 angle (typical top-down RPG character sprite angle). Keep them simple, expressive, and easily readable. 
+Centered on a solid #C87533 orange-brown background.
+
+### 36. npc_blacksmith.png
+Male medieval blacksmith NPC character sprite. Seen from a slightly top-down 3/4 RPG angle. He should be burly, wearing a leather apron over a tunic, holding a smithing hammer. Hand-drawn storybook fantasy style with thick outlines, warm earthy tones. Centered on a solid #C87533 orange-brown background.
+
+### 37. npc_potion_seller.png
+Female medieval apothecary/potion seller NPC character sprite. Seen from a slightly top-down 3/4 RPG angle. She should wear flowing robes in mystical greens or purples, perhaps holding a glowing vial. Hand-drawn storybook fantasy style with thick outlines. Centered on a solid #C87533 orange-brown background.
+
+### 38. npc_weapon_merchant.png
+Male medieval weapon merchant NPC character sprite. Seen from a slightly top-down 3/4 RPG angle. He should look like a retired adventurer or seasoned veteran, wearing simple clothes with chainmail accents, maybe resting on a sword. Hand-drawn storybook fantasy style with thick outlines. Centered on a solid #C87533 orange-brown background.
+
+### 39. npc_armor_merchant.png
+Female medieval armor merchant NPC character sprite. Seen from a slightly top-down 3/4 RPG angle. She should look tough and practical, wearing a padded gambeson or simple leather armor, carrying a shield or inspecting a helmet. Hand-drawn storybook fantasy style with thick outlines. Centered on a solid #C87533 orange-brown background.
+
+### 40. npc_goddess_elf.png
+A divine elven goddess lookalike NPC character sprite (tied to the guardian statue). Seen from a slightly top-down 3/4 RPG angle. She should look ethereal and majestic, wearing ancient flowing white/silver garments, gentle glowing aura, long flowing hair, looking like a quest giver. Hand-drawn storybook fantasy style with thick outlines. Centered on a solid #C87533 orange-brown background.
